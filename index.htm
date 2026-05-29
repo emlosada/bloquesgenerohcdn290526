@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Composición de Bloques por Género – H. Cámara de Diputados de la Nación</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --hcdn-blue: #003865;
+    --hcdn-gold: #c8a84b;
+    --hcdn-light-blue: #1a5fa8;
+    --hcdn-gray: #f4f6f9;
+    --hcdn-dark: #1a1a2e;
+    --male-color: #2b6cb0;
+    --female-color: #c53030;
+    --male-light: rgba(43,108,176,0.85);
+    --female-light: rgba(197,48,48,0.85);
+    --text-main: #1a202c;
+    --text-muted: #4a5568;
+    --border: #e2e8f0;
+    --card-shadow: 0 2px 12px rgba(0,56,101,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Roboto', Arial, sans-serif;
+    background: #f0f4f8;
+    color: var(--text-main);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ──────────────────────────── */
+  header {
+    background: var(--hcdn-blue);
+    border-bottom: 4px solid var(--hcdn-gold);
+    padding: 0;
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 14px 32px;
+  }
+  .header-logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+  }
+  .escudo {
+    width: 54px; height: 54px;
+    background: var(--hcdn-gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; color: var(--hcdn-blue); font-weight: 900;
+    flex-shrink: 0;
+    border: 2px solid rgba(255,255,255,0.25);
+  }
+  .header-titles {
+    display: flex; flex-direction: column;
+  }
+  .header-title-main {
+    color: #fff;
+    font-size: 1.18rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+  }
+  .header-title-sub {
+    color: var(--hcdn-gold);
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .header-actions {
+    margin-left: auto;
+    display: flex; gap: 10px; align-items: center;
+  }
+  .btn-fuente {
+    background: var(--hcdn-gold);
+    color: var(--hcdn-blue);
+    border: none;
+    padding: 8px 18px;
+    border-radius: 5px;
+    font-weight: 700;
+    font-size: 0.84rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: background 0.2s, transform 0.1s;
+    letter-spacing: 0.02em;
+  }
+  .btn-fuente:hover { background: #e0be6e; transform: translateY(-1px); }
+
+  .header-nav {
+    background: var(--hcdn-light-blue);
+    padding: 0 32px;
+    display: flex; gap: 0;
+  }
+  .header-nav a {
+    color: rgba(255,255,255,0.88);
+    text-decoration: none;
+    padding: 10px 18px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border-bottom: 3px solid transparent;
+    transition: all 0.15s;
+    display: block;
+  }
+  .header-nav a:hover, .header-nav a.active {
+    color: #fff;
+    border-bottom-color: var(--hcdn-gold);
+    background: rgba(255,255,255,0.08);
+  }
+
+  /* ── MAIN ──────────────────────────── */
+  main { max-width: 1280px; margin: 0 auto; padding: 28px 20px 60px; }
+
+  .page-title-section {
+    background: linear-gradient(135deg, var(--hcdn-blue) 0%, var(--hcdn-light-blue) 100%);
+    border-radius: 10px;
+    padding: 28px 32px;
+    margin-bottom: 28px;
+    color: #fff;
+    border-left: 6px solid var(--hcdn-gold);
+    box-shadow: var(--card-shadow);
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 20px;
+    flex-wrap: wrap;
+  }
+  .page-title-section h1 {
+    font-size: 1.5rem; font-weight: 800; margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+  .page-title-section p {
+    font-size: 0.9rem; color: rgba(255,255,255,0.80);
+    max-width: 640px; line-height: 1.5;
+  }
+  .badge-periodo {
+    background: var(--hcdn-gold);
+    color: var(--hcdn-blue);
+    font-weight: 800;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    align-self: flex-start;
+    margin-top: 4px;
+  }
+
+  /* ── STATS STRIP ──────────────────────────── */
+  .stats-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .stat-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 18px 20px;
+    box-shadow: var(--card-shadow);
+    border-top: 3px solid var(--hcdn-blue);
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .stat-card.gold { border-top-color: var(--hcdn-gold); }
+  .stat-card.red  { border-top-color: var(--female-color); }
+  .stat-card.green { border-top-color: #276749; }
+  .stat-card .stat-val {
+    font-size: 2rem; font-weight: 800; color: var(--hcdn-blue); line-height: 1;
+  }
+  .stat-card.red .stat-val { color: var(--female-color); }
+  .stat-card.green .stat-val { color: #276749; }
+  .stat-card .stat-label {
+    font-size: 0.78rem; color: var(--text-muted); font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .stat-card .stat-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+  /* ── CONTROLS ──────────────────────────── */
+  .controls-section {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--card-shadow);
+    display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  }
+  .controls-section label {
+    font-size: 0.85rem; font-weight: 600; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .year-slider-wrap {
+    flex: 1; min-width: 200px; display: flex; align-items: center; gap: 14px;
+  }
+  .year-slider-wrap input[type=range] {
+    flex: 1;
+    -webkit-appearance: none;
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(to right, var(--hcdn-blue), var(--hcdn-light-blue));
+    outline: none;
+    cursor: pointer;
+  }
+  .year-slider-wrap input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--hcdn-blue);
+    border: 3px solid #fff;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    cursor: pointer;
+  }
+  .year-display {
+    font-size: 1.5rem; font-weight: 800; color: var(--hcdn-blue);
+    min-width: 56px; text-align: center;
+    background: var(--hcdn-gray);
+    border-radius: 8px; padding: 4px 12px;
+  }
+  .view-toggle {
+    display: flex; gap: 0;
+    border: 2px solid var(--border);
+    border-radius: 8px; overflow: hidden;
+  }
+  .view-toggle button {
+    padding: 8px 16px;
+    background: none; border: none; cursor: pointer;
+    font-size: 0.82rem; font-weight: 600; color: var(--text-muted);
+    transition: all 0.15s;
+    border-right: 1px solid var(--border);
+  }
+  .view-toggle button:last-child { border-right: none; }
+  .view-toggle button.active, .view-toggle button:hover {
+    background: var(--hcdn-blue); color: #fff;
+  }
+
+  /* ── CHARTS GRID ──────────────────────────── */
+  .charts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 900px) { .charts-grid { grid-template-columns: 1fr; } }
+
+  .chart-card {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+  }
+  .chart-card.full-width {
+    grid-column: 1 / -1;
+  }
+  .chart-header {
+    background: var(--hcdn-gray);
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .chart-header h3 {
+    font-size: 0.9rem; font-weight: 700; color: var(--hcdn-blue);
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .chart-header .chart-badge {
+    font-size: 0.75rem; background: var(--hcdn-blue); color: #fff;
+    padding: 2px 10px; border-radius: 12px; font-weight: 600;
+  }
+  .chart-body { padding: 18px 16px; }
+  .chart-body canvas { max-height: 320px; }
+
+  /* ── DETAIL TABLE ──────────────────────────── */
+  .table-section {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .table-section .chart-header { cursor: pointer; user-select: none; }
+  .table-section .chart-header:hover { background: #e8ecf2; }
+  .collapse-icon { font-size: 1.1rem; transition: transform 0.2s; }
+  .collapsed .collapse-icon { transform: rotate(-90deg); }
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%; border-collapse: collapse; font-size: 0.88rem;
+  }
+  thead th {
+    background: var(--hcdn-blue); color: #fff;
+    padding: 10px 14px; text-align: left;
+    font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em;
+    font-weight: 700; white-space: nowrap;
+  }
+  thead th.num { text-align: right; }
+  tbody tr { border-bottom: 1px solid var(--border); transition: background 0.1s; }
+  tbody tr:hover { background: #f7fafd; }
+  tbody tr:nth-child(even) { background: #fafbfd; }
+  tbody tr:nth-child(even):hover { background: #f0f5fa; }
+  tbody td { padding: 9px 14px; }
+  tbody td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .gender-bar {
+    display: flex; height: 8px; border-radius: 4px; overflow: hidden; min-width: 80px;
+    background: #eee;
+  }
+  .gender-bar .male-seg { background: var(--male-color); transition: width 0.3s; }
+  .gender-bar .female-seg { background: var(--female-color); transition: width 0.3s; }
+  .pct-badge {
+    display: inline-block; font-size: 0.75rem; padding: 2px 7px;
+    border-radius: 10px; font-weight: 700;
+  }
+  .pct-badge.female { background: rgba(197,48,48,0.12); color: var(--female-color); }
+  .rank-num {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--hcdn-gray); color: var(--text-muted);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 0.78rem; font-weight: 700;
+  }
+
+  /* ── TREND SECTION ──────────────────────────── */
+  .trend-controls {
+    display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+  }
+  .bloque-select {
+    border: 2px solid var(--border); border-radius: 7px;
+    padding: 7px 12px; font-size: 0.85rem; background: #fff;
+    color: var(--text-main); outline: none; cursor: pointer;
+    font-family: inherit;
+  }
+  .bloque-select:focus { border-color: var(--hcdn-blue); }
+
+  /* ── LEGEND ──────────────────────────── */
+  .legend-row {
+    display: flex; gap: 18px; align-items: center; margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .legend-item {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 0.82rem; font-weight: 600; color: var(--text-muted);
+  }
+  .legend-dot {
+    width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0;
+  }
+
+  /* ── FOOTER ──────────────────────────── */
+  footer {
+    background: var(--hcdn-blue);
+    border-top: 4px solid var(--hcdn-gold);
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 20px 32px;
+    font-size: 0.82rem;
+    margin-top: 20px;
+  }
+  footer strong { color: var(--hcdn-gold); }
+
+  /* ── NO DATA ──────────────────────────── */
+  .no-data {
+    padding: 40px; text-align: center; color: var(--text-muted); font-size: 0.95rem;
+  }
+
+  /* ── RESPONSIVE ──────────────────────────── */
+  @media (max-width: 600px) {
+    .header-top { padding: 12px 16px; }
+    .header-nav { padding: 0 8px; }
+    .header-actions { display: none; }
+    main { padding: 16px 10px 40px; }
+    .page-title-section { padding: 20px 18px; }
+    .page-title-section h1 { font-size: 1.1rem; }
+    .controls-section { padding: 14px 14px; }
+  }
+
+/* ── COMPARE MODAL ── */
+.compare-item {
+  display:flex;align-items:center;gap:10px;
+  padding:8px 10px;border-radius:7px;cursor:pointer;
+  transition:background .12s;margin-bottom:3px;
+  user-select:none;
+}
+.compare-item:hover { background:#f0f4f8; }
+.compare-item input[type=checkbox] {
+  width:16px;height:16px;accent-color:#003366;cursor:pointer;flex-shrink:0;
+}
+.compare-item label {
+  font-size:0.85rem;cursor:pointer;color:#1a1a2e;line-height:1.3;
+}
+.compare-item.disabled { opacity:0.4;pointer-events:none; }
+.compare-item.selected { background:#e8eef5; }
+#compareModal.open { display:flex !important; }
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header>
+  <div class="header-top">
+    <div class="header-logo">
+      
+       <img src="https://www.hcdn.gob.ar/export/system/modules/ar.gob.hcdn.base/resources/img/logo-hcdn-blanco.svg" alt="Escudo HCDN" class="escudo-img" style="width: 60px; height: auto;">
+      <div class="header-titles">
+        <span class="header-title-main">H. Cámara de Diputados de la Nación</span>
+        
+      </div>
+    </div>
+    <div class="header-actions">
+      <a class="btn-fuente" href="https://www3.hcdn.gob.ar/dependencias/secparl/dgral_info_parlamentaria/dip/archivos/DiputadosporBloqueGenero-Cantidades-2026.pdf" target="_blank" id="linkFuente">
+        📂 Fuente utilizada
+      </a>
+    </div>
+  </div>
+  <nav class="header-nav">
+    <a href="#" class="active">Composición por Género</a>
+    <a href="#evolucion">Evolución Histórica</a>
+    <a href="#bloques">Por Bloque</a>
+    <a href="#tabla">Tabla Detallada</a>
+  </nav>
+</header>
+
+<!-- ═══ MAIN ═══ -->
+<main>
+  <!-- PAGE TITLE -->
+  <div class="page-title-section">
+    <div>
+      <h1>Composición de Bloques por Género</h1>
+      <p>Distribución de bancas masculinas y femeninas por bloque parlamentario. Datos históricos desde el retorno de la democracia (1984) hasta la composición actual (2026).</p>
+    </div>
+    <span class="badge-periodo">1984 – 2026</span>
+  </div>
+
+  <!-- KPI STRIP -->
+  <div class="stats-strip" id="statsStrip">
+    <div class="stat-card"><span class="stat-val" id="kpiBancos">—</span><span class="stat-label">Total de Bancas</span><span class="stat-sub" id="kpiYear">—</span></div>
+    <div class="stat-card"><span class="stat-val" id="kpiMasc">—</span><span class="stat-label">Masculino</span><span class="stat-sub" id="kpiMascPct">—</span></div>
+    <div class="stat-card red"><span class="stat-val" id="kpiFem">—</span><span class="stat-label">Femenino</span><span class="stat-sub" id="kpiFemPct">—</span></div>
+    <div class="stat-card gold"><span class="stat-val" id="kpiBloques">—</span><span class="stat-label">Bloques</span><span class="stat-sub">En el año seleccionado</span></div>
+    <div class="stat-card green"><span class="stat-val" id="kpiMaxBloque">—</span><span class="stat-label">Bloque Mayor</span><span class="stat-sub" id="kpiMaxBloqueName">—</span></div>
+  </div>
+
+  <!-- YEAR SELECTOR -->
+  <div class="controls-section">
+    <label for="yearSlider">Año:</label>
+    <div class="year-slider-wrap">
+      <span style="font-size:0.8rem;color:var(--text-muted)">1984</span>
+      <input type="range" id="yearSlider" min="0" max="42" value="42" step="1">
+      <span style="font-size:0.8rem;color:var(--text-muted)">2026</span>
+    </div>
+    <div class="year-display" id="yearDisplay">2026</div>
+    <div class="view-toggle">
+      <button class="active" id="btnBar" onclick="setView('bar')">Barras</button>
+      <button id="btnPie" onclick="setView('pie')">Torta</button>
+      <button id="btnStacked" onclick="setView('stacked')">Apilado</button>
+    </div>
+  </div>
+
+  <!-- CHARTS GRID -->
+  <div class="charts-grid" id="chartsGrid">
+    <!-- Bloques distribution -->
+    <div class="chart-card full-width" id="mainChartCard">
+      <div class="chart-header">
+        <h3 id="mainChartTitle">Distribución de Bancas por Bloque</h3>
+        <span class="chart-badge" id="mainChartBadge">2026</span>
+      </div>
+      <div class="chart-body">
+        <div class="legend-row">
+          <span class="legend-item"><span class="legend-dot" style="background:var(--male-color)"></span>Masculino</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--female-color)"></span>Femenino</span>
+        </div>
+        <canvas id="mainChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Gender pie -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <h3>Proporción de Género</h3>
+        <span class="chart-badge" id="pieBadge">2026</span>
+      </div>
+      <div class="chart-body">
+        <canvas id="pieChart" style="max-height:280px;"></canvas>
+      </div>
+    </div>
+
+    <!-- Top bloques -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <h3>Top 5 Bloques – % Femenino</h3>
+        <span class="chart-badge" id="topFemBadge">2026</span>
+      </div>
+      <div class="chart-body">
+        <canvas id="topFemChart" style="max-height:280px;"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORICAL TREND -->
+  <section id="evolucion" style="scroll-margin-top:20px">
+  <div class="chart-card" style="margin-bottom:24px">
+    <div class="chart-header">
+      <h3>📈 Evolución Histórica – Representación Femenina Total (1984–2026)</h3>
+    </div>
+    <div class="chart-body">
+      <canvas id="trendChart" style="max-height:300px;"></canvas>
+    </div>
+  </div>
+  </section>
+
+  <!-- TREND BY BLOQUE -->
+  <section id="bloques" style="scroll-margin-top:20px">
+  <div class="chart-card" style="margin-bottom:24px">
+    <div class="chart-header">
+      <h3>🔍 Evolución de un Bloque Específico</h3>
+      <div class="trend-controls">
+        <label for="bloqueSelect" style="font-size:0.8rem;color:#fff;font-weight:600">Bloque:</label>
+        <select id="bloqueSelect" class="bloque-select" onchange="renderBloqueDetail()"></select>
+        <button onclick="openCompareModal()" style="margin-left:10px;padding:6px 14px;background:#003865;color:#ffffff;border:none;border-radius:6px;font-weight:700;font-size:0.8rem;cursor:pointer;white-space:nowrap;">⚖️ Comparar Bloques</button>
+      </div>
+    </div>
+    <div class="chart-body">
+      <canvas id="bloqueDetailChart" style="max-height:300px;"></canvas>
+    </div>
+  </div>
+
+  <!-- COMPARE CHART (hidden until used) -->
+  <div class="chart-card" id="compareCard" style="margin-bottom:24px;display:none;">
+    <div class="chart-header" style="justify-content:space-between;">
+      <h3>⚖️ Comparación de Bloques Seleccionados</h3>
+      <button onclick="closeCompareCard()" style="background:rgba(255,255,255,0.15);border:none;color:#fff;font-size:1rem;cursor:pointer;padding:4px 10px;border-radius:5px;">✕ Cerrar</button>
+    </div>
+    <div class="chart-body">
+      <canvas id="compareChart" style="max-height:340px;"></canvas>
+    </div>
+  </div>
+  </section>
+
+  <!-- MODAL COMPARAR -->
+  <div id="compareModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:9000;align-items:center;justify-content:center;">
+    <div style="background:#fff;border-radius:12px;width:min(520px,94vw);max-height:85vh;display:flex;flex-direction:column;box-shadow:0 8px 40px rgba(0,0,0,0.35);overflow:hidden;">
+      <!-- Modal header -->
+      <div style="background:#003366;color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;">
+        <div>
+          <div style="font-weight:700;font-size:1rem;">⚖️ Comparar Bloques</div>
+          <div style="font-size:0.75rem;opacity:0.75;margin-top:2px;">Seleccioná hasta 3 bloques para comparar su evolución histórica</div>
+        </div>
+        <button onclick="closeCompareModal()" style="background:rgba(255,255,255,0.15);border:none;color:#fff;font-size:1.1rem;cursor:pointer;padding:4px 10px;border-radius:5px;">✕</button>
+      </div>
+      <!-- Search -->
+      <div style="padding:12px 20px 6px;flex-shrink:0;border-bottom:1px solid #e8eef5;">
+        <input id="compareSearch" type="text" placeholder="Buscar bloque..." oninput="filterCompareList()" style="width:100%;padding:8px 12px;border:1.5px solid #c5d3e0;border-radius:7px;font-size:0.88rem;outline:none;font-family:inherit;">
+        <div id="compareCounter" style="font-size:0.75rem;color:#666;margin-top:6px;">0 / 3 seleccionados</div>
+      </div>
+      <!-- List -->
+      <div id="compareList" style="overflow-y:auto;padding:10px 20px;flex:1;"></div>
+      <!-- Footer -->
+      <div style="padding:14px 20px;border-top:1px solid #e8eef5;display:flex;gap:10px;justify-content:flex-end;flex-shrink:0;background:#f8fafc;">
+        <button onclick="closeCompareModal()" style="padding:8px 18px;border:1.5px solid #c5d3e0;background:#fff;border-radius:7px;font-size:0.85rem;cursor:pointer;font-family:inherit;">Cancelar</button>
+        <button onclick="applyCompare()" id="compareApplyBtn" style="padding:8px 20px;background:#003366;color:#fff;border:none;border-radius:7px;font-size:0.85rem;font-weight:700;cursor:pointer;font-family:inherit;">Ver comparación</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLE -->
+  <section id="tabla" style="scroll-margin-top:20px">
+  <div class="table-section" id="tableSection">
+    <div class="chart-header" onclick="toggleTable()" id="tableToggle">
+      <h3>📋 Tabla Detallada del Año Seleccionado</h3>
+      <div style="display:flex;gap:12px;align-items:center">
+        <span class="chart-badge" id="tableBadge">2026</span>
+        <span class="collapse-icon">▼</span>
+      </div>
+    </div>
+    <div class="table-wrap" id="tableWrap">
+      <table id="detailTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Bloque</th>
+            <th class="num">♂ Masc.</th>
+            <th class="num">♀ Fem.</th>
+            <th class="num">Total</th>
+            <th>Distribución</th>
+            <th class="num">% Fem.</th>
+          </tr>
+        </thead>
+        <tbody id="detailTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>H. Cámara de Diputados de la Nación Argentina</strong> · Análisis de Composición por Género 1984–2026<br>
+  <span style="font-size:0.78rem">.</span>
+</footer>
+
+<script>
+// ═══════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════
+const DATA = {"1984": [{"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 126, "Femenino": 3, "Total": 129}, {"Bloque": "JUSTICIALISTA", "Masculino": 105, "Femenino": 6, "Total": 111}, {"Bloque": "INTRANSIGENTE", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "BLOQUISTA", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "UCEDE", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "AUTONOMISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEMOCRATA CRISTIANO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "LIBERAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MOV POP JUJEÑO", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "MOVIMIENTO FEDERALISTA PAMPEANO", "Masculino": 1, "Femenino": 0, "Total": 1}], "1985": [{"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 124, "Femenino": 5, "Total": 129}, {"Bloque": "JUSTICIALISTA", "Masculino": 85, "Femenino": 4, "Total": 89}, {"Bloque": "UNIDAD JUSTICIALISTA", "Masculino": 20, "Femenino": 2, "Total": 22}, {"Bloque": "INTRANSIGENTE", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "BLOQUISTA", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "UCEDE", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "AUTONOMISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEMOCRATA CRISTIANO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "LIBERAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MOV POP JUJEÑO", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "MOVIMIENTO FEDERALISTA PAMPEANO", "Masculino": 1, "Femenino": 0, "Total": 1}], "1986": [{"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 124, "Femenino": 5, "Total": 129}, {"Bloque": "JUSTICIALISTA", "Masculino": 69, "Femenino": 1, "Total": 70}, {"Bloque": "UNIDAD JUSTICIALISTA", "Masculino": 25, "Femenino": 1, "Total": 26}, {"Bloque": "INTRANSIGENTE", "Masculino": 6, "Femenino": 0, "Total": 6}, {"Bloque": "PERONISTA 17 DE OCTUBRE", "Masculino": 4, "Femenino": 0, "Total": 4}, {"Bloque": "UCEDE", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "AUTONOMISTA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "DEMOCRATA CRISTIANO", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "MOV POP JUJEÑO", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "DEMOCRATA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEMOCRATA PROGRESISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "LIBERAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MID - MOVIMIENTO DE INTEGRACIÓN Y DESARROLLO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MOVIMIENTO POPULAR CATAMARQUEÑO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "RENOVADOR", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "UNIDAD BONAERENSE", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "BLOQUISTA", "Masculino": 0, "Femenino": 1, "Total": 1}], "1987": [{"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 123, "Femenino": 6, "Total": 129}, {"Bloque": "JUSTICIALISTA", "Masculino": 66, "Femenino": 2, "Total": 68}, {"Bloque": "UNIDAD JUSTICIALISTA", "Masculino": 27, "Femenino": 1, "Total": 28}, {"Bloque": "INTRANSIGENTE", "Masculino": 6, "Femenino": 0, "Total": 6}, {"Bloque": "PERONISTA 17 DE OCTUBRE", "Masculino": 4, "Femenino": 0, "Total": 4}, {"Bloque": "UCEDE", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "AUTONOMISTA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "DEMOCRATA CRISTIANO", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "MOV POP JUJEÑO", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "BLOQUISTA", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "DEMOCRATA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEMOCRATA PROGRESISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "LIBERAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MID - MOVIMIENTO DE INTEGRACIÓN Y DESARROLLO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MOVIMIENTO POPULAR CATAMARQUEÑO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "RENOVADOR", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "UNIDAD BONAERENSE", "Masculino": 1, "Femenino": 0, "Total": 1}], "1988": [{"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 107, "Femenino": 5, "Total": 112}, {"Bloque": "JUSTICIALISTA", "Masculino": 93, "Femenino": 3, "Total": 96}, {"Bloque": "UCEDE", "Masculino": 6, "Femenino": 1, "Total": 7}, {"Bloque": "INTRANSIGENTE", "Masculino": 5, "Femenino": 0, "Total": 5}, {"Bloque": "DEMOCRATA CRISTIANO", "Masculino": 4, "Femenino": 0, "Total": 4}, {"Bloque": "NO INTEGRA BLOQUE", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "AUTONOMISTA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "DEMOCRATA PROGRESISTA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "FRENTE JUSTICIALISTA DE LIBERACION CATAMARCA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "LIBERAL", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "MOV POP JUJEÑO", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "RENOVADOR", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "SOCIALISTA UNIFICADO CRISTIANO", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "ACCION PROVINCIANA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "BLOQUISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEFENSA PROVINCIAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEMOCRATA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FEDERAL", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "MID - MOVIMIENTO DE INTEGRACIÓN Y DESARROLLO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MOVIMIENTO POPULAR CATAMARQUEÑO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MOVIMIENTO POPULAR RIONEGRINO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PERONISTA 17 DE OCTUBRE", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "RENOVADOR DE LA PROVINCIA DE BUENOS AIRES", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "SOCIALISTA POPULAR", "Masculino": 1, "Femenino": 0, "Total": 1}], "1989": [{"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 107, "Femenino": 5, "Total": 112}, {"Bloque": "JUSTICIALISTA", "Masculino": 94, "Femenino": 3, "Total": 97}, {"Bloque": "UCEDE", "Masculino": 6, "Femenino": 1, "Total": 7}, {"Bloque": "INTRANSIGENTE", "Masculino": 5, "Femenino": 0, "Total": 5}, {"Bloque": "DEMOCRATA CRISTIANO", "Masculino": 4, "Femenino": 0, "Total": 4}, {"Bloque": "NO INTEGRA BLOQUE", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "AUTONOMISTA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "DEMOCRATA PROGRESISTA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "LIBERAL", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "MOV POP JUJEÑO", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "RENOVADOR", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "SOCIALISTA UNIFICADO CRISTIANO", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "ACCION PROVINCIANA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "BLOQUISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEFENSA PROVINCIAL BANDERA BLANCA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEMOCRATA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FEDERAL", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "FRENTE JUSTICIALISTA DE LIBERACION CATAMARCA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MID - MOVIMIENTO DE INTEGRACIÓN Y DESARROLLO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MOVIMIENTO POPULAR CATAMARQUEÑO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MOVIMIENTO POPULAR RIONEGRINO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PERONISTA 17 DE OCTUBRE", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "RENOVADOR DE LA PROVINCIA DE BUENOS AIRES", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "SOCIALISTA POPULAR", "Masculino": 1, "Femenino": 0, "Total": 1}], "1990": [{"Bloque": "JUSTICIALISTA", "Masculino": 113, "Femenino": 7, "Total": 120}, {"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 85, "Femenino": 5, "Total": 90}, {"Bloque": "UCEDE", "Masculino": 10, "Femenino": 1, "Total": 11}, {"Bloque": "DEMOCRATA CRISTIANO", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "DEMOCRATA PROGRESISTA", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "FEDERAL - CFI", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "HUMANISTICO Y LIBERACION - FRENTE SOCIAL", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "MOV POP JUJEÑO", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "FZA REPUBLICANA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "INTRANSIGENTE", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "LIBERAL", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "RENOVADOR", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "AUTONOMISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "BLOQUISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "CRUZADA RENOV", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEFENSA PROVINCIAL BANDERA BLANCA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEMOCRATA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MAS - IZQUIERDA UNIDA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MID - MOVIMIENTO DE INTEGRACIÓN Y DESARROLLO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MOVIMIENTO POPULAR RIONEGRINO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PARTIDO BLANCO DE LOS JUBILADOS", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "SOCIALISTA POPULAR", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "SOCIALISTA UNIFICADO", "Masculino": 1, "Femenino": 0, "Total": 1}], "1991": [{"Bloque": "JUSTICIALISTA", "Masculino": 103, "Femenino": 6, "Total": 109}, {"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 85, "Femenino": 5, "Total": 90}, {"Bloque": "UCEDE", "Masculino": 10, "Femenino": 1, "Total": 11}, {"Bloque": "MOV PERONISTA", "Masculino": 8, "Femenino": 0, "Total": 8}, {"Bloque": "DEMOCRATA CRISTIANO", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "DEMOCRATA PROGRESISTA", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "AFIRMACION PERONISTA", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "FZA REPUBLICANA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "INTRANSIGENTE", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "LIBERAL", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "RENOVADOR", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "FEDERAL - CFI", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "HUMANISTICO Y LIBERACION - FRENTE SOCIAL", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "MOV POP JUJEÑO", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "CRUZADA RENOV", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "BLOQUISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "AUTONOMISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEMOCRATA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEFENSA PROVINCIAL BANDERA BLANCA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MAS - IZQUIERDA UNIDA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MID - MOVIMIENTO DE INTEGRACIÓN Y DESARROLLO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MOVIMIENTO POPULAR RIONEGRINO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PARTIDO BLANCO DE LOS JUBILADOS", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "SOCIALISTA POPULAR", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "SOCIALISTA UNIFICADO", "Masculino": 1, "Femenino": 0, "Total": 1}], "1992": [{"Bloque": "JUSTICIALISTA", "Masculino": 110, "Femenino": 7, "Total": 117}, {"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 79, "Femenino": 5, "Total": 84}, {"Bloque": "UCEDE", "Masculino": 10, "Femenino": 0, "Total": 10}, {"Bloque": "MOV PERONISTA", "Masculino": 5, "Femenino": 0, "Total": 5}, {"Bloque": "FZA REPUBLICANA", "Masculino": 4, "Femenino": 0, "Total": 4}, {"Bloque": "AFIRMACION PERONISTA", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "DEMOCRATA PROGRESISTA", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "MODIN", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "RENOVADOR", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "UNIDAD SOCIALISTA HONESTIDAD TRABAJO Y EFICIENCIA", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "CRUZADA RENOV", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "LIBERAL", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "MID - MOVIMIENTO DE INTEGRACIÓN Y DESARROLLO", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "MOV POP FUEGUINO", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "MOV POP JUJEÑO", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "ACCION CHAQUEÑA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "ACCION PROVINCIANA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "AUTONOMISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "BLOQUISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEMOCRATA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEMOCRATA CRISTIANO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FEDERAL - CFI", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "INTRANSIGENTE", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MOVIMIENTO AL SOCIALISMO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PARTIDO BLANCO DE LOS JUBILADOS", "Masculino": 1, "Femenino": 0, "Total": 1}], "1993": [{"Bloque": "JUSTICIALISTA", "Masculino": 109, "Femenino": 7, "Total": 116}, {"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 78, "Femenino": 6, "Total": 84}, {"Bloque": "UCEDE", "Masculino": 10, "Femenino": 0, "Total": 10}, {"Bloque": "MOV PERONISTA", "Masculino": 5, "Femenino": 0, "Total": 5}, {"Bloque": "FZA REPUBLICANA", "Masculino": 4, "Femenino": 0, "Total": 4}, {"Bloque": "AFIRMACION PERONISTA", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "DEMOCRATA PROGRESISTA", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "MODIN", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "RENOVADOR", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "UNIDAD SOCIALISTA HONESTIDAD TRABAJO Y EFICIENCIA", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "CRUZADA RENOV", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "LIBERAL", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "MOV POP FUEGUINO", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "MOV POP JUJEÑO", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "ACCION CHAQUEÑA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "ACCION PROVINCIANA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "AUTONOMISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "BLOQUISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "CONSERVADOR POPULAR", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEMOCRATA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEMOCRATA CRISTIANO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEMOCRATA CRISTIANO FEDERAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FEDERAL - CFI", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "INTRANSIGENTE", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MID - MOVIMIENTO DE INTEGRACIÓN Y DESARROLLO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MOVIMIENTO AL SOCIALISMO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PARTIDO BLANCO DE LOS JUBILADOS", "Masculino": 1, "Femenino": 0, "Total": 1}], "1994": [{"Bloque": "JUSTICIALISTA", "Masculino": 103, "Femenino": 23, "Total": 126}, {"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 75, "Femenino": 8, "Total": 83}, {"Bloque": "MODIN", "Masculino": 5, "Femenino": 1, "Total": 6}, {"Bloque": "UCEDE", "Masculino": 5, "Femenino": 0, "Total": 5}, {"Bloque": "UNIDAD SOCIALISTA HONESTIDAD TRABAJO Y EFICIENCIA", "Masculino": 5, "Femenino": 0, "Total": 5}, {"Bloque": "FRENTE GRANDE", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "FZA REPUBLICANA", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "MOV POP FUEGUINO", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "RENOVADOR", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "ACCION CHAQUEÑA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "AUTONOMISTA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "DEMOCRATA PROGRESISTA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "LIBERAL", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "MOV POP JUJEÑO", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "ACCION PROVINCIANA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "BLOQUISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "CONSERVADOR POPULAR", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "CRUZADA RENOV", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEMOCRATA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEMOCRATA CRISTIANO FEDERAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "INTRANSIGENTE", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MID - MOVIMIENTO DE INTEGRACIÓN Y DESARROLLO", "Masculino": 1, "Femenino": 0, "Total": 1}], "1995": [{"Bloque": "JUSTICIALISTA", "Masculino": 95, "Femenino": 25, "Total": 120}, {"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 75, "Femenino": 8, "Total": 83}, {"Bloque": "PAIS", "Masculino": 4, "Femenino": 1, "Total": 5}, {"Bloque": "UCEDE", "Masculino": 5, "Femenino": 0, "Total": 5}, {"Bloque": "FRENTE GRANDE", "Masculino": 3, "Femenino": 1, "Total": 4}, {"Bloque": "MODIN", "Masculino": 3, "Femenino": 1, "Total": 4}, {"Bloque": "UNIDAD SOCIALISTA HONESTIDAD TRABAJO Y EFICIENCIA", "Masculino": 4, "Femenino": 0, "Total": 4}, {"Bloque": "FZA REPUBLICANA", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "MOV POP FUEGUINO", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "RENOVADOR", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "ACCION CHAQUEÑA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "AUTONOMISTA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "DEMOCRATA PROGRESISTA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "LIBERAL", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "MODIN AZUL Y BLANCO", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "ACCION PROVINCIANA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "BLOQUISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "CONSERVADOR POPULAR", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "CRUZADA RENOV", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEMOCRATA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEMOCRATA CRISTIANO FEDERAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "INTRANSIGENTE", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MID - MOVIMIENTO DE INTEGRACIÓN Y DESARROLLO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MOV POP JUJEÑO", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "NO INTEGRA BLOQUE", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PARTICIPACION Y JUSTICIA", "Masculino": 1, "Femenino": 0, "Total": 1}], "1996": [{"Bloque": "JUSTICIALISTA", "Masculino": 86, "Femenino": 44, "Total": 130}, {"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 54, "Femenino": 14, "Total": 68}, {"Bloque": "FREPASO", "Masculino": 14, "Femenino": 6, "Total": 20}, {"Bloque": "MODIN", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "PAIS", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "RENOVADOR", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "AUTONOMISTA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "DEMOCRATA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "DEMOCRATA PROGRESISTA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "FRENTE GRANDE", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "LIBERAL", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "MOV POP FUEGUINO", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "UCEDE", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "ACCION CHAQUEÑA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "BLOQUISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "COMUNISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "CORRIENTE GRANDE", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FZA REPUBLICANA", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "INTRANSIGENTE", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MODIN AZUL Y BLANCO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MOV POP JUJEÑO", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "MOV POP PROV SL", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "NO INTEGRA BLOQUE", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PARTICIPACION Y JUSTICIA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "REPUBLIC DEMOC", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "UNIDAD SOCIALISTA HONESTIDAD TRABAJO Y EFICIENCIA", "Masculino": 1, "Femenino": 0, "Total": 1}], "1997": [{"Bloque": "JUSTICIALISTA", "Masculino": 88, "Femenino": 42, "Total": 130}, {"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 54, "Femenino": 14, "Total": 68}, {"Bloque": "FREPASO", "Masculino": 12, "Femenino": 5, "Total": 17}, {"Bloque": "PAIS", "Masculino": 3, "Femenino": 1, "Total": 4}, {"Bloque": "AUTONOMISTA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "DEMOCRATA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "DEMOCRATA PROGRESISTA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "FRENTE GRANDE", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "LIBERAL", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "MODIN", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "MOV POP FUEGUINO", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "RENOVADOR", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "UCEDE", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "ACCION CHAQUEÑA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "BLOQUISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "COMUNISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "CORRIENTE GRANDE", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FRENTE NUEVA DIRIGENCIA", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "FZA REPUBLICANA", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "INDEPENDIENTE", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "LINEA ABIERTA", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "MODIN AZUL Y BLANCO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MORECI", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MOV POP JUJEÑO", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "MOV POP PROV SL", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "PARTICIPACION Y JUSTICIA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PARTIDO CONSERVADOR POPULAR", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "POLITICA ABIERTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "RENOVADOR", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "REPUBLIC DEMOC", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "UNIDAD SOCIALISTA HONESTIDAD TRABAJO Y EFICIENCIA", "Masculino": 1, "Femenino": 0, "Total": 1}], "1998": [{"Bloque": "JUSTICIALISTA", "Masculino": 81, "Femenino": 38, "Total": 119}, {"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 50, "Femenino": 16, "Total": 66}, {"Bloque": "FREPASO", "Masculino": 28, "Femenino": 10, "Total": 38}, {"Bloque": "ACCION REPUBLICA", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "DEMOCRATA", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "LIBERAL", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "RENOVADOR", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "DEMOCRATA PROGRESISTA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "FRENTE CIVICO Y SOCIAL DE CATAMARCA", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "FREPANU", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "FZA REPUBLICANA", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "PAIS", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "AUTONOMISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "BLOQUISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "CRUZADA RENOV", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "DES Y JUSTICIA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "LINEA ABIERTA", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "MOV POP FUEGUINO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MOV POP JUJEÑO", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "MOV POP PROV SL", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "REPUBLIC DEMOC", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "UCEDE", "Masculino": 1, "Femenino": 0, "Total": 1}], "1999": [{"Bloque": "JUSTICIALISTA", "Masculino": 81, "Femenino": 38, "Total": 119}, {"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 50, "Femenino": 16, "Total": 66}, {"Bloque": "FREPASO", "Masculino": 28, "Femenino": 10, "Total": 38}, {"Bloque": "ACCION REPUBLICA", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "DEMOCRATA", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "LIBERAL", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "RENOVADOR", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "DEMOCRATA PROGRESISTA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "FRENTE CIVICO Y SOCIAL DE CATAMARCA", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "FREPANU", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "FZA REPUBLICANA", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "PAIS", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "AUTONOMISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "BLOQUISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "CRUZADA RENOV", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "DES Y JUSTICIA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "LINEA ABIERTA", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "MOV POP FUEGUINO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MOV POP JUJEÑO", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "MOV POP PROV SL", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "REPUBLIC DEMOC", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "UCEDE", "Masculino": 1, "Femenino": 0, "Total": 1}], "2000": [{"Bloque": "JUSTICIALISTA", "Masculino": 68, "Femenino": 31, "Total": 99}, {"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 59, "Femenino": 23, "Total": 82}, {"Bloque": "FREPASO", "Masculino": 25, "Femenino": 12, "Total": 37}, {"Bloque": "ACCION REPUBLICA", "Masculino": 10, "Femenino": 1, "Total": 11}, {"Bloque": "DEMOCRATA", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "DEMOCRATA PROGRESISTA", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "FZA REPUBLICANA", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "LIBERAL", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "FRENTE CIVICO Y SOCIAL DE CATAMARCA", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "FREPANU", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "RENOVADOR", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "AUTONOMISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "BLOQUISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "CRUZADA RENOV", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DES Y JUSTICIA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MOV SOC ENTRERRIANO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MOVIM CIVICO Y SOC", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "UCEDE", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "UNIDAD BONAERENSE", "Masculino": 1, "Femenino": 0, "Total": 1}], "2001": [{"Bloque": "JUSTICIALISTA", "Masculino": 68, "Femenino": 31, "Total": 99}, {"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 58, "Femenino": 24, "Total": 82}, {"Bloque": "FREPASO", "Masculino": 26, "Femenino": 11, "Total": 37}, {"Bloque": "ACCION REPUBLICA", "Masculino": 9, "Femenino": 1, "Total": 10}, {"Bloque": "DEMOCRATA", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "DEMOCRATA PROGRESISTA", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "LIBERAL", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "FRENTE CIVICO Y SOCIAL DE CATAMARCA", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "FREPANU", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "FZA REPUBLICANA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "RENOVADOR", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "AUTONOMISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "BLOQUISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "CRUZADA RENOV", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEMOCRATA CAP FED", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DES Y JUSTICIA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FZA REPUBLICANA", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "MOV SOC ENTRERRIANO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MOVIM CIVICO Y SOC", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "UCEDE", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "UNIDAD BONAERENSE", "Masculino": 1, "Femenino": 0, "Total": 1}], "2002": [{"Bloque": "JUSTICIALISTA", "Masculino": 82, "Femenino": 37, "Total": 119}, {"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 49, "Femenino": 16, "Total": 65}, {"Bloque": "ARI", "Masculino": 9, "Femenino": 7, "Total": 16}, {"Bloque": "FRENTE GRANDE", "Masculino": 5, "Femenino": 3, "Total": 8}, {"Bloque": "FREPASO", "Masculino": 4, "Femenino": 3, "Total": 7}, {"Bloque": "ACCION REPUBLICA", "Masculino": 4, "Femenino": 1, "Total": 5}, {"Bloque": "DEMOCRATA PROGRESISTA", "Masculino": 3, "Femenino": 1, "Total": 4}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 1, "Femenino": 2, "Total": 3}, {"Bloque": "AUTODETERMINACION Y LIBERTAD", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "DEMOCRATA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "FRENTE CIVICO Y SOCIAL DE CATAMARCA", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "FRENTE PARA EL CAMBIO", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "FZA REPUBLICANA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "PARTIDO SOCIALISTA POPULAR", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "POLO SOCIAL", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "RENOVADOR", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "UNIDAD FEDERALISTA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "AUTONOMISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "BLOQUISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEMOCRATA CAP FED", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FEDERAL", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "FISCAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "IZQUIERDA UNIDA", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "LIBERAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MORECI", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "MOVIM CIVICO Y SOC", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PARTIDO INTRANSIGENTE", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "UCEDE", "Masculino": 1, "Femenino": 0, "Total": 1}], "2003": [{"Bloque": "JUSTICIALISTA", "Masculino": 64, "Femenino": 30, "Total": 94}, {"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 47, "Femenino": 16, "Total": 63}, {"Bloque": "JUSTICIALISTA AZUL Y BLANCO", "Masculino": 14, "Femenino": 5, "Total": 19}, {"Bloque": "ARI", "Masculino": 4, "Femenino": 7, "Total": 11}, {"Bloque": "FRENTE DEL MOVIMIENTO POPULAR", "Masculino": 5, "Femenino": 3, "Total": 8}, {"Bloque": "FRENTE GRANDE", "Masculino": 5, "Femenino": 3, "Total": 8}, {"Bloque": "PARTIDO SOCIALISTA", "Masculino": 7, "Femenino": 0, "Total": 7}, {"Bloque": "FREPASO", "Masculino": 3, "Femenino": 3, "Total": 6}, {"Bloque": "DEMOCRATA PROGRESISTA", "Masculino": 3, "Femenino": 1, "Total": 4}, {"Bloque": "ACCION REPUBLICA", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 1, "Femenino": 2, "Total": 3}, {"Bloque": "DEMOCRATA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "FRENTE CIVICO Y SOCIAL DE CATAMARCA", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "FRENTE PARA EL CAMBIO", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "FZA REPUBLICANA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "RENOVADOR", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "UCEDE", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "UNIDAD FEDERALISTA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "UNION POR ARGENTINA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "AUTODETERMINACION Y LIBERTAD", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "AUTONOMISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "BLOQUISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEMOCRATA CAP FED", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "ENCUENTRO POPULAR", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FEDERAL", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "FISCAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "IZQUIERDA UNIDA", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "LIBERAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MMTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MORECI", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "MOVIM CIVICO Y SOC", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PARTIDO INTRANSIGENTE", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "POLO SOCIAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "UNIPERSONAL", "Masculino": 1, "Femenino": 0, "Total": 1}], "2004": [{"Bloque": "JUSTICIALISTA", "Masculino": 84, "Femenino": 44, "Total": 128}, {"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 32, "Femenino": 12, "Total": 44}, {"Bloque": "ARI", "Masculino": 4, "Femenino": 7, "Total": 11}, {"Bloque": "FRENTE DEL MOVIMIENTO POPULAR", "Masculino": 5, "Femenino": 3, "Total": 8}, {"Bloque": "PARTIDO SOCIALISTA", "Masculino": 5, "Femenino": 1, "Total": 6}, {"Bloque": "CONVERGENCIA", "Masculino": 2, "Femenino": 2, "Total": 4}, {"Bloque": "ENCUENTRO", "Masculino": 1, "Femenino": 3, "Total": 4}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 2, "Femenino": 2, "Total": 4}, {"Bloque": "AUTODETERMINACION Y LIBERTAD", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "FRENTE POPULAR BONAERENSE", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "FREPASO", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "FZA REPUBLICANA", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "PARTIDO NUEVO CONTRA CORRUP. POR HONEST. Y TRANSP.", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "UNIDAD FEDERALISTA", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "Bloque BUENOS AIRES", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "COMPROMISO PARA EL CAMBIO", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "FRENTE CIVICO Y SOCIAL DE CATAMARCA", "Masculino": 0, "Femenino": 2, "Total": 2}, {"Bloque": "RENOVADOR", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "ACCION REPUBLICA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEMOCRATA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEMOCRATA PROGRESISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "EMANCIPACION Y JUSTICIA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "ENCUENTRO POPULAR", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "EVA PERON", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "FISCAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FRENTE CIVICO TUCUMAN", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FRENTE DE UNIDAD PROVINCIAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FRENTE PARA EL CAMBIO", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "IZQUIERDA UNIDA", "Masculino": 0, "Femenino": 1, "Total": 1}], "2005": [{"Bloque": "JUSTICIALISTA", "Masculino": 84, "Femenino": 44, "Total": 128}, {"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 32, "Femenino": 12, "Total": 44}, {"Bloque": "ARI", "Masculino": 4, "Femenino": 6, "Total": 10}, {"Bloque": "FRENTE DEL MOVIMIENTO POPULAR", "Masculino": 4, "Femenino": 3, "Total": 7}, {"Bloque": "PARTIDO SOCIALISTA", "Masculino": 5, "Femenino": 1, "Total": 6}, {"Bloque": "CONVERGENCIA", "Masculino": 2, "Femenino": 2, "Total": 4}, {"Bloque": "ENCUENTRO", "Masculino": 1, "Femenino": 3, "Total": 4}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 2, "Femenino": 2, "Total": 4}, {"Bloque": "FREPASO", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "FZA REPUBLICANA", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "UNIDAD FEDERALISTA", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "COMPROMISO PARA EL CAMBIO", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "FRENTE CIVICO Y SOCIAL DE CATAMARCA", "Masculino": 0, "Femenino": 2, "Total": 2}, {"Bloque": "FRENTE POPULAR BONAERENSE", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "PARTIDO NUEVO CONTRA CORRUP. POR HONEST. Y TRANSP.", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "PERONISMO POPULAR", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "RENOVADOR", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "ACCION REPUBLICA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "AUTODETERMINACION Y LIBERTAD", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "Bloque BUENOS AIRES", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "DEMOCRATA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEMOCRATA PROGRESISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "EMANCIPACION Y JUSTICIA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "ENCUENTRO POPULAR", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "EVA PERON", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "FISCAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FRENTE CIVICO TUCUMAN", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FRENTE DE UNIDAD PROVINCIAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FRENTE PARA EL CAMBIO", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "FRENTE POPULAR BONAERENSE", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "IZQUIERDA UNIDA", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "LA ARGENTINA DE LOS VALORES", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MMTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "NO INTEGRA BLOQUE", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "NUEVO ESPACIO ENTRERRIANO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PARTIDO INTRANSIGENTE", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "PARTIDO NUEVO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "POLO SOCIAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PROYECTO CORRIENTES", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PROYECTO SOCIAL ALTERNATIVO", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "RECREAR PARA EL CRECIMIENTO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "REDES", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "SOBERANIA POPULAR", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "UCEDE", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "UNION POR ARGENTINA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "UNIPERSONAL 'RICARDO BALBIN'", "Masculino": 1, "Femenino": 0, "Total": 1}], "2006": [{"Bloque": "FRENTE PARA LA VICTORIA - PJ", "Masculino": 73, "Femenino": 45, "Total": 118}, {"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 27, "Femenino": 9, "Total": 36}, {"Bloque": "PERONISTA FEDERAL", "Masculino": 19, "Femenino": 12, "Total": 31}, {"Bloque": "ARI", "Masculino": 5, "Femenino": 8, "Total": 13}, {"Bloque": "PRO", "Masculino": 9, "Femenino": 2, "Total": 11}, {"Bloque": "PARTIDO NUEVO CONTRA CORRUP. POR HONEST. Y TRANSP.", "Masculino": 4, "Femenino": 1, "Total": 5}, {"Bloque": "PARTIDO SOCIALISTA", "Masculino": 3, "Femenino": 2, "Total": 5}, {"Bloque": "FRENTE DEL MOVIMIENTO POPULAR", "Masculino": 2, "Femenino": 2, "Total": 4}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 2, "Femenino": 2, "Total": 4}, {"Bloque": "UNIDAD FEDERALISTA", "Masculino": 2, "Femenino": 2, "Total": 4}, {"Bloque": "CONCERTACION ENTRERRIANA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "FRENTE CIVICO POR SANTIAGO", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "FRENTE CIVICO Y SOCIAL DE CATAMARCA", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "FRENTE POPULAR BONAERENSE", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "FZA REPUBLICANA", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "RENOVADOR", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "ACCION REPUBLICA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "CONVERGENCIA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEMOCRATA DE MENDOZA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "EMANCIPACION Y JUSTICIA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FRENTE DE TODOS", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FRENTE DE UNIDAD PROVINCIAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FRENTE PRODUCCION Y TRABAJO", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "GUARDIA PERONISTA", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "NO INTEGRA BLOQUE", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "PARTIDO NUEVO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PROYECTO CORRIENTES", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "REDES", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "UNIPERSONAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "VIDA Y COMPROMISO", "Masculino": 1, "Femenino": 0, "Total": 1}], "2007": [{"Bloque": "FRENTE PARA LA VICTORIA - PJ", "Masculino": 69, "Femenino": 45, "Total": 114}, {"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 30, "Femenino": 10, "Total": 40}, {"Bloque": "PERONISTA FEDERAL", "Masculino": 12, "Femenino": 7, "Total": 19}, {"Bloque": "ARI", "Masculino": 5, "Femenino": 9, "Total": 14}, {"Bloque": "JUSTICIALISTA NACIONAL", "Masculino": 6, "Femenino": 5, "Total": 11}, {"Bloque": "PRO", "Masculino": 9, "Femenino": 2, "Total": 11}, {"Bloque": "PARTIDO NUEVO CONTRA CORRUP. POR HONEST. Y TRANSP.", "Masculino": 4, "Femenino": 1, "Total": 5}, {"Bloque": "PARTIDO SOCIALISTA", "Masculino": 3, "Femenino": 2, "Total": 5}, {"Bloque": "FRENTE DEL MOVIMIENTO POPULAR", "Masculino": 2, "Femenino": 2, "Total": 4}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 3, "Femenino": 1, "Total": 4}, {"Bloque": "UNIDAD FEDERALISTA", "Masculino": 1, "Femenino": 2, "Total": 3}, {"Bloque": "CONCERTACION ENTRERRIANA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "FRENTE POPULAR BONAERENSE", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "FZA REPUBLICANA", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "RENOVADOR", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "ACCION REPUBLICA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "CONVERGENCIA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEMOCRATA DE MENDOZA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "EMANCIPACION Y JUSTICIA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FRENTE DE TODOS", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FRENTE DE UNIDAD PROVINCIAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FRENTE PRODUCCION Y TRABAJO", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "GUARDIA PERONISTA", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "MOVIMIENTO DE BASES INDEPENDIENTES", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MOVIMIENTO INDEPENDIENTE", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MOVIMIENTO PAMPA SUR", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "NACIONAL SINDICAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "NO INTEGRA BLOQUE", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PARTIDO NUEVO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "POR LA VERDAD", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PROPUESTA PERONISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PROYECTO CORRIENTES", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "REDES", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "VIDA Y COMPROMISO", "Masculino": 1, "Femenino": 0, "Total": 1}], "2008": [{"Bloque": "FRENTE PARA LA VICTORIA - PJ", "Masculino": 74, "Femenino": 55, "Total": 129}, {"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 18, "Femenino": 6, "Total": 24}, {"Bloque": "COALICION CIVICA - ARI - GEN - UPT", "Masculino": 9, "Femenino": 9, "Total": 18}, {"Bloque": "DE LA CONCERTACION", "Masculino": 8, "Femenino": 2, "Total": 10}, {"Bloque": "PARTIDO SOCIALISTA", "Masculino": 5, "Femenino": 5, "Total": 10}, {"Bloque": "ARI AUTONOMO 8 +", "Masculino": 4, "Femenino": 5, "Total": 9}, {"Bloque": "PRO", "Masculino": 6, "Femenino": 3, "Total": 9}, {"Bloque": "FRENTE CIVICO POR SANTIAGO", "Masculino": 4, "Femenino": 2, "Total": 6}, {"Bloque": "FRENTE JUSTICIA UNION Y LIBERTAD - FREJULI", "Masculino": 4, "Femenino": 2, "Total": 6}, {"Bloque": "ENCUENTRO POPULAR Y SOCIAL", "Masculino": 1, "Femenino": 3, "Total": 4}, {"Bloque": "UNION CELESTE Y BLANCO", "Masculino": 3, "Femenino": 1, "Total": 4}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "FRENTE CIVICO Y  SOCIAL DE CATAMARCA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "FRENTE DE TODOS", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "PARTIDO NUEVO CONTRA CORRUP. POR HONEST. Y TRANSP.", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "RECREAR PARA EL CRECIMIENTO", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "RENOVADOR DE SALTA", "Masculino": 0, "Femenino": 2, "Total": 2}, {"Bloque": "BUENOS AIRES PARA TODOS EN PROYECTO SUR", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "CONCERTACION ENTRERRIANA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEMOCRATA DE MENDOZA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DIALOGO POR BUENOS AIRES", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DIGNIDAD PERONISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FRENTE PRODUCCION Y TRABAJO", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "GUARDIA PERONISTA", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "JUSTICIALISTA NACIONAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MEMORIA Y DEMOCRACIA", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "MOVIMIENTO INDEPENDIENTE", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "NACIONAL SINDICAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PARTIDO LIBERAL DE CORRIENTES", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "POR LA VERDAD", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "UNIDAD FEDERALISTA", "Masculino": 0, "Femenino": 1, "Total": 1}], "2009": [{"Bloque": "FRENTE PARA LA VICTORIA - PJ", "Masculino": 65, "Femenino": 51, "Total": 116}, {"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 18, "Femenino": 6, "Total": 24}, {"Bloque": "COALICION CIVICA - ARI - GEN - UPT", "Masculino": 9, "Femenino": 9, "Total": 18}, {"Bloque": "PARTIDO SOCIALISTA", "Masculino": 5, "Femenino": 5, "Total": 10}, {"Bloque": "PRO", "Masculino": 6, "Femenino": 3, "Total": 9}, {"Bloque": "SOLIDARIDAD E IGUALDAD (SI) - ARI (T.D.F.)", "Masculino": 4, "Femenino": 5, "Total": 9}, {"Bloque": "UNION PERONISTA", "Masculino": 4, "Femenino": 4, "Total": 8}, {"Bloque": "FRENTE CIVICO POR SANTIAGO", "Masculino": 4, "Femenino": 2, "Total": 6}, {"Bloque": "FRENTE JUSTICIA UNION Y LIBERTAD - FREJULI", "Masculino": 4, "Femenino": 2, "Total": 6}, {"Bloque": "DE LA CONCERTACION", "Masculino": 5, "Femenino": 0, "Total": 5}, {"Bloque": "ENCUENTRO POPULAR Y SOCIAL", "Masculino": 2, "Femenino": 3, "Total": 5}, {"Bloque": "CONSENSO FEDERAL", "Masculino": 3, "Femenino": 1, "Total": 4}, {"Bloque": "UNION CELESTE Y BLANCO", "Masculino": 3, "Femenino": 1, "Total": 4}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "SANTA FE FEDERAL", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "FRENTE CIVICO Y  SOCIAL DE CATAMARCA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "FRENTE DE TODOS", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "PARTIDO NUEVO CONTRA CORRUP. POR HONEST. Y TRANSP.", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "RENOVADOR DE SALTA", "Masculino": 0, "Femenino": 2, "Total": 2}, {"Bloque": "BUENOS AIRES PARA TODOS EN PROYECTO SUR", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "CONCERTACION ENTRERRIANA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEMOCRATA DE MENDOZA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DIALOGO POR BUENOS AIRES", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DIGNIDAD PERONISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FRENTE POR LOS DERECHOS CIUDADANOS", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "FRENTE PRODUCCION Y TRABAJO", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "GUARDIA PERONISTA", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "JUSTICIALISMO REPUBLICANO", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "JUSTICIALISTA NACIONAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MEMORIA Y DEMOCRACIA", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "MOVIMIENTO INDEPENDIENTE", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "NACIONAL SINDICAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PARTIDO DE LA CONCERTACION - FORJA", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "PARTIDO LIBERAL DE CORRIENTES", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PERONISTA FEDERAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "POR LA VERDAD", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "RECREAR PARA EL CRECIMIENTO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "UNIDAD FEDERALISTA", "Masculino": 0, "Femenino": 1, "Total": 1}], "2010": [{"Bloque": "FRENTE PARA LA VICTORIA - PJ", "Masculino": 51, "Femenino": 36, "Total": 87}, {"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 34, "Femenino": 9, "Total": 43}, {"Bloque": "PERONISMO FEDERAL", "Masculino": 20, "Femenino": 9, "Total": 29}, {"Bloque": "COALICION CIVICA", "Masculino": 8, "Femenino": 11, "Total": 19}, {"Bloque": "PRO", "Masculino": 4, "Femenino": 7, "Total": 11}, {"Bloque": "FRENTE CIVICO POR SANTIAGO", "Masculino": 4, "Femenino": 3, "Total": 7}, {"Bloque": "PARTIDO SOCIALISTA", "Masculino": 4, "Femenino": 2, "Total": 6}, {"Bloque": "PERONISTA", "Masculino": 5, "Femenino": 1, "Total": 6}, {"Bloque": "GEN", "Masculino": 3, "Femenino": 2, "Total": 5}, {"Bloque": "MOVIMIENTO PROYECTO SUR", "Masculino": 3, "Femenino": 2, "Total": 5}, {"Bloque": "NUEVO ENCUENTRO POPULAR Y SOLIDARIO", "Masculino": 4, "Femenino": 1, "Total": 5}, {"Bloque": "FRENTE CIVICO - CORDOBA", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 1, "Femenino": 2, "Total": 3}, {"Bloque": "SI POR LA UNIDAD POPULAR", "Masculino": 1, "Femenino": 2, "Total": 3}, {"Bloque": "CORDOBA FEDERAL", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "CORRIENTE DE PENSAMIENTO FEDERAL", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "DE LA CONCERTACION", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "LIBRES DEL SUR", "Masculino": 0, "Femenino": 2, "Total": 2}, {"Bloque": "PARTIDO JUSTICIALISTA LA PAMPA", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "CONSENSO FEDERAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEMOCRATA DE MENDOZA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEMOCRATA PROGRESISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DIALOGO POR BUENOS AIRES", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FRENTE CIVICO Y  SOCIAL DE CATAMARCA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FRENTE DE TODOS", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "FRENTE PERONISTA FEDERAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PARTIDO DE LA CONCERTACION - FORJA", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "PARTIDO FEDERAL FUEGUINO", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "PARTIDO LIBERAL DE CORRIENTES", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PERONISMO JUJEÑO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PROYECTO PROGRESISTA", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "RENOVADOR DE SALTA", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "SALTA SOMOS TODOS", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "VALORES PARA MI PAIS", "Masculino": 0, "Femenino": 1, "Total": 1}], "2011": [{"Bloque": "FRENTE PARA LA VICTORIA - PJ", "Masculino": 51, "Femenino": 36, "Total": 87}, {"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 34, "Femenino": 9, "Total": 43}, {"Bloque": "PERONISMO FEDERAL", "Masculino": 19, "Femenino": 9, "Total": 28}, {"Bloque": "COALICION CIVICA", "Masculino": 8, "Femenino": 11, "Total": 19}, {"Bloque": "PRO", "Masculino": 4, "Femenino": 7, "Total": 11}, {"Bloque": "FRENTE CIVICO POR SANTIAGO", "Masculino": 4, "Femenino": 3, "Total": 7}, {"Bloque": "PARTIDO SOCIALISTA", "Masculino": 4, "Femenino": 2, "Total": 6}, {"Bloque": "GEN", "Masculino": 3, "Femenino": 2, "Total": 5}, {"Bloque": "MOVIMIENTO PROYECTO SUR", "Masculino": 3, "Femenino": 2, "Total": 5}, {"Bloque": "NUEVO ENCUENTRO POPULAR Y SOLIDARIO", "Masculino": 4, "Femenino": 1, "Total": 5}, {"Bloque": "PERONISTA", "Masculino": 3, "Femenino": 1, "Total": 4}, {"Bloque": "FRENTE CIVICO - CORDOBA", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 1, "Femenino": 2, "Total": 3}, {"Bloque": "NUCLEO UNIDAD PERONISTA", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "SI POR LA UNIDAD POPULAR", "Masculino": 1, "Femenino": 2, "Total": 3}, {"Bloque": "CORDOBA FEDERAL", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "CORRIENTE DE PENSAMIENTO FEDERAL", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "DE LA CONCERTACION", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "LIBRES DEL SUR", "Masculino": 0, "Femenino": 2, "Total": 2}, {"Bloque": "PARTIDO JUSTICIALISTA LA PAMPA", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "CONSENSO FEDERAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEMOCRATA DE MENDOZA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEMOCRATA PROGRESISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DIALOGO POR BUENOS AIRES", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FRENTE CIVICO Y  SOCIAL DE CATAMARCA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FRENTE DE TODOS", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "FRENTE PERONISTA FEDERAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PARTIDO DE LA CONCERTACION - FORJA", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "PARTIDO FEDERAL FUEGUINO", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "PARTIDO LIBERAL DE CORRIENTES", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PERONISMO JUJEÑO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "RENOVADOR DE SALTA", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "SALTA SOMOS TODOS", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "SOCIAL PATAGONICO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "VALORES PARA MI PAIS", "Masculino": 0, "Femenino": 1, "Total": 1}], "2012": [{"Bloque": "FRENTE PARA LA VICTORIA - PJ", "Masculino": 68, "Femenino": 48, "Total": 116}, {"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 31, "Femenino": 7, "Total": 38}, {"Bloque": "FRENTE PERONISTA", "Masculino": 15, "Femenino": 6, "Total": 21}, {"Bloque": "PRO", "Masculino": 4, "Femenino": 7, "Total": 11}, {"Bloque": "FRENTE CIVICO POR SANTIAGO", "Masculino": 3, "Femenino": 4, "Total": 7}, {"Bloque": "COALICION CIVICA - ARI", "Masculino": 3, "Femenino": 3, "Total": 6}, {"Bloque": "PARTIDO SOCIALISTA", "Masculino": 4, "Femenino": 2, "Total": 6}, {"Bloque": "FRENTE CIVICO - CORDOBA", "Masculino": 3, "Femenino": 2, "Total": 5}, {"Bloque": "GEN", "Masculino": 3, "Femenino": 2, "Total": 5}, {"Bloque": "NUEVO ENCUENTRO", "Masculino": 5, "Femenino": 0, "Total": 5}, {"Bloque": "UNIDAD POPULAR", "Masculino": 3, "Femenino": 2, "Total": 5}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 1, "Femenino": 2, "Total": 3}, {"Bloque": "MOVIMIENTO PROYECTO SUR", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "UNION PERONISTA", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "CORDOBA FEDERAL", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "DEMOCRATA DE MENDOZA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "FRENTE CIVICO Y SOCIAL DE CATAMARCA", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "PARTIDO JUSTICIALISTA LA PAMPA", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "CORRIENTE DE PENSAMIENTO FEDERAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEMOCRACIA IGUALITARIA Y PARTICIPATIVA (D.I.P.)", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "DEMOCRATA PROGRESISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FRENTE PERONISTA FEDERAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "LIBRES DEL SUR", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "MOV POP FUEGUINO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PARTIDO FEDERAL FUEGUINO", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "RENOVADOR DE SALTA", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "SALTA SOMOS TODOS", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "SANTA FE EN MOVIMIENTO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "SOCIALISTA DEL MIJD", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "UDESO SALTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "UNIDAD PARA EL DESARROLLO SOCIAL Y LA EQUIDAD", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "UNION POR SAN JUAN", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "UNION POR TODOS", "Masculino": 0, "Femenino": 1, "Total": 1}], "2013": [{"Bloque": "FRENTE PARA LA VICTORIA - PJ", "Masculino": 67, "Femenino": 49, "Total": 116}, {"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 31, "Femenino": 7, "Total": 38}, {"Bloque": "FRENTE PERONISTA", "Masculino": 14, "Femenino": 6, "Total": 20}, {"Bloque": "PRO", "Masculino": 4, "Femenino": 7, "Total": 11}, {"Bloque": "FRENTE CIVICO POR SANTIAGO", "Masculino": 3, "Femenino": 4, "Total": 7}, {"Bloque": "COALICION CIVICA - ARI", "Masculino": 3, "Femenino": 3, "Total": 6}, {"Bloque": "PARTIDO SOCIALISTA", "Masculino": 4, "Femenino": 2, "Total": 6}, {"Bloque": "FRENTE CIVICO - CORDOBA", "Masculino": 3, "Femenino": 2, "Total": 5}, {"Bloque": "GEN", "Masculino": 3, "Femenino": 2, "Total": 5}, {"Bloque": "NUEVO ENCUENTRO", "Masculino": 5, "Femenino": 0, "Total": 5}, {"Bloque": "UNIDAD POPULAR", "Masculino": 3, "Femenino": 2, "Total": 5}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 1, "Femenino": 2, "Total": 3}, {"Bloque": "MOVIMIENTO PROYECTO SUR", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "UNION PERONISTA", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "CORDOBA FEDERAL", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "DEMOCRATA DE MENDOZA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "FRENTE CIVICO Y SOCIAL DE CATAMARCA", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "PARTIDO JUSTICIALISTA LA PAMPA", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "CORRIENTE DE PENSAMIENTO FEDERAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEMOCRACIA IGUALITARIA Y PARTICIPATIVA (D.I.P.)", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "DEMOCRATA PROGRESISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FRENTE PERONISTA FEDERAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FRENTE RENOVADOR PERONISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "LIBRES DEL SUR", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "MOV POP FUEGUINO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PARTIDO FEDERAL FUEGUINO", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "RENOVADOR DE SALTA", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "SALTA SOMOS TODOS", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "SANTA FE EN MOVIMIENTO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "SOCIALISTA DEL MIJD", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "UDESO SALTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "UNIDAD PARA EL DESARROLLO SOCIAL Y LA EQUIDAD", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "UNION POR SAN JUAN", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "UNION POR TODOS", "Masculino": 0, "Femenino": 1, "Total": 1}], "2014": [{"Bloque": "FRENTE PARA LA VICTORIA - PJ", "Masculino": 69, "Femenino": 50, "Total": 119}, {"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 30, "Femenino": 6, "Total": 36}, {"Bloque": "UNION PRO", "Masculino": 11, "Femenino": 7, "Total": 18}, {"Bloque": "FRENTE RENOVADOR", "Masculino": 12, "Femenino": 5, "Total": 17}, {"Bloque": "PARTIDO SOCIALISTA", "Masculino": 5, "Femenino": 3, "Total": 8}, {"Bloque": "FRENTE CIVICO POR SANTIAGO", "Masculino": 3, "Femenino": 4, "Total": 7}, {"Bloque": "COMPROMISO FEDERAL", "Masculino": 3, "Femenino": 2, "Total": 5}, {"Bloque": "GEN", "Masculino": 2, "Femenino": 2, "Total": 4}, {"Bloque": "COALICION CIVICA ARI - UNEN", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "FRENTE NUEVO ENCUENTRO", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 1, "Femenino": 2, "Total": 3}, {"Bloque": "UNIDAD POPULAR", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "UNION POR CORDOBA", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "CULTURA, EDUCACION Y TRABAJO", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "FRENTE CIVICO - CORDOBA", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "FRENTE CIVICO Y SOCIAL DE CATAMARCA", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "FRENTE DE IZQUIERDA Y DE LOS TRABAJADORES", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "SUMA + UNEN", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "TRABAJO Y DIGNIDAD", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "CONSERVADOR POPULAR", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEMOCRATA DE MENDOZA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "ENCUENTRO POR CORRIENTES", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "FE", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FRENTE POR LA INCLUSION SOCIAL", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "LIBRES DEL SUR", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "MOV POP FUEGUINO", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "MOVIMIENTO SOLIDARIO POPULAR", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PARTIDO JUSTICIALISTA LA PAMPA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PERONISMO MAS AL SUR", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PROYECTO SUR - UNEN", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "PTS - FRENTE DE IZQUIERDA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "UDESO SALTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "UNION CELESTE Y BLANCO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "UNION POR ENTRE RIOS", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "UNIR", "Masculino": 1, "Femenino": 0, "Total": 1}], "2015": [{"Bloque": "FRENTE PARA LA VICTORIA - PJ", "Masculino": 69, "Femenino": 50, "Total": 119}, {"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 29, "Femenino": 5, "Total": 34}, {"Bloque": "UNION PRO", "Masculino": 11, "Femenino": 7, "Total": 18}, {"Bloque": "FRENTE RENOVADOR", "Masculino": 12, "Femenino": 5, "Total": 17}, {"Bloque": "PARTIDO SOCIALISTA", "Masculino": 5, "Femenino": 3, "Total": 8}, {"Bloque": "FRENTE CIVICO POR SANTIAGO", "Masculino": 3, "Femenino": 4, "Total": 7}, {"Bloque": "COMPROMISO FEDERAL", "Masculino": 3, "Femenino": 2, "Total": 5}, {"Bloque": "COALICION CIVICA ARI - UNEN", "Masculino": 2, "Femenino": 2, "Total": 4}, {"Bloque": "GEN", "Masculino": 2, "Femenino": 2, "Total": 4}, {"Bloque": "FRENTE NUEVO ENCUENTRO", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 1, "Femenino": 2, "Total": 3}, {"Bloque": "UNIDAD POPULAR", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "UNION POR CORDOBA", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "CULTURA, EDUCACION Y TRABAJO", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "FRENTE CIVICO - CORDOBA", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "FRENTE CIVICO Y SOCIAL DE CATAMARCA", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "FRENTE DE IZQUIERDA Y DE LOS TRABAJADORES", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "SUMA + UNEN", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "TRABAJO Y DIGNIDAD", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "CONSERVADOR POPULAR", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEMOCRATA DE MENDOZA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "ENCUENTRO POR CORRIENTES", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "FE", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FRENTE POR LA INCLUSION SOCIAL", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "LIBRES DEL SUR", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "MOV POP FUEGUINO", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "MOVIMIENTO NACIONAL ALFONSINISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MOVIMIENTO SOLIDARIO POPULAR", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PARTIDO JUSTICIALISTA LA PAMPA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PERONISMO MAS AL SUR", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PROYECTO SUR - UNEN", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "PTS - FRENTE DE IZQUIERDA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "UDESO SALTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "UNION CELESTE Y BLANCO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "UNION POR ENTRE RIOS", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "UNIR", "Masculino": 1, "Femenino": 0, "Total": 1}], "2016": [{"Bloque": "FRENTE PARA LA VICTORIA - PJ", "Masculino": 47, "Femenino": 33, "Total": 80}, {"Bloque": "UNION PRO", "Masculino": 27, "Femenino": 15, "Total": 42}, {"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 26, "Femenino": 12, "Total": 38}, {"Bloque": "FEDERAL UNIDOS POR UNA NUEVA ARGENTINA", "Masculino": 13, "Femenino": 10, "Total": 23}, {"Bloque": "JUSTICIALISTA", "Masculino": 15, "Femenino": 2, "Total": 17}, {"Bloque": "FRENTE CIVICO POR SANTIAGO", "Masculino": 3, "Femenino": 3, "Total": 6}, {"Bloque": "UNIDOS POR UNA NUEVA ARGENTINA", "Masculino": 2, "Femenino": 4, "Total": 6}, {"Bloque": "COALICION CIVICA", "Masculino": 1, "Femenino": 3, "Total": 4}, {"Bloque": "JUNTOS POR ARGENTINA", "Masculino": 4, "Femenino": 0, "Total": 4}, {"Bloque": "PARTIDO SOCIALISTA", "Masculino": 1, "Femenino": 3, "Total": 4}, {"Bloque": "COMPROMISO FEDERAL", "Masculino": 1, "Femenino": 2, "Total": 3}, {"Bloque": "FRENTE CIVICO Y SOCIAL DE CATAMARCA", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "FRENTE DE IZQUIERDA Y DE LOS TRABAJADORES", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "LIBRES DEL SUR", "Masculino": 1, "Femenino": 2, "Total": 3}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "TRABAJO Y DIGNIDAD", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "AVANZAR SAN LUIS", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "BRIGADIER GENERAL JUAN BAUTISTA BUSTOS", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "CHUBUT SOMOS TODOS", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "COMPROMISO CON SAN JUAN", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "CONCERTACION FORJA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "CULTURA, EDUCACION Y TRABAJO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEMOCRATA PROGRESISTA", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "GEN", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "LIBERTAD VALORES Y CAMBIO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MOVIMIENTO SOLIDARIO POPULAR", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PRIMERO TUCUMAN", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PROYECTO SUR - UNEN", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "PTS - FRENTE DE IZQUIERDA", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "SALTA SOMOS TODOS", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "SOLIDARIO SI", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "UNION POR ENTRE RIOS", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "UNIPERSONAL", "Masculino": 1, "Femenino": 0, "Total": 1}], "2017": [{"Bloque": "FRENTE PARA LA VICTORIA - PJ", "Masculino": 42, "Femenino": 28, "Total": 70}, {"Bloque": "UNION PRO", "Masculino": 27, "Femenino": 14, "Total": 41}, {"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 24, "Femenino": 12, "Total": 36}, {"Bloque": "FEDERAL UNIDOS POR UNA NUEVA ARGENTINA", "Masculino": 13, "Femenino": 11, "Total": 24}, {"Bloque": "JUSTICIALISTA", "Masculino": 15, "Femenino": 2, "Total": 17}, {"Bloque": "PERONISMO PARA LA VICTORIA", "Masculino": 3, "Femenino": 3, "Total": 6}, {"Bloque": "UNIDOS POR UNA NUEVA ARGENTINA", "Masculino": 2, "Femenino": 4, "Total": 6}, {"Bloque": "COALICION CIVICA", "Masculino": 1, "Femenino": 4, "Total": 5}, {"Bloque": "PARTIDO SOCIALISTA", "Masculino": 1, "Femenino": 3, "Total": 4}, {"Bloque": "COMPROMISO FEDERAL", "Masculino": 1, "Femenino": 2, "Total": 3}, {"Bloque": "FRENTE CIVICO POR SANTIAGO", "Masculino": 3, "Femenino": 3, "Total": 6}, {"Bloque": "FRENTE DE IZQUIERDA Y DE LOS TRABAJADORES", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "FRENTE DE LA CONCORDIA MISIONERO", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "JUNTOS POR ARGENTINA", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "LIBRES DEL SUR", "Masculino": 1, "Femenino": 2, "Total": 3}, {"Bloque": "DEL BICENTENARIO", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "FRENTE CIVICO Y SOCIAL DE CATAMARCA", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "TRABAJO Y DIGNIDAD", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "AVANZAR SAN LUIS", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "BRIGADIER GENERAL JUAN BAUTISTA BUSTOS", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "CHUBUT SOMOS TODOS", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "COMPROMISO CON SAN JUAN", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "CONCERTACION FORJA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "CULTURA, EDUCACION Y TRABAJO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "DEMOCRATA PROGRESISTA", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "DIALOGO Y TRABAJO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FRENTE NORTE", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "GEN", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "IZQUIERDA SOCIALISTA - FRENTE DE IZQUIERDA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "LIBERTAD VALORES Y CAMBIO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MOVIMIENTO SOLIDARIO POPULAR", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PARTIDO BLOQUISTA DE SAN JUAN", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "PRIMERO TUCUMAN", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PROYECTO SUR - UNEN", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "SALTA SOMOS TODOS", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "SOLIDARIO SI", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "UNION POR ENTRE RIOS", "Masculino": 0, "Femenino": 1, "Total": 1}], "2018": [{"Bloque": "FRENTE PARA LA VICTORIA - PJ", "Masculino": 39, "Femenino": 26, "Total": 65}, {"Bloque": "PRO", "Masculino": 38, "Femenino": 17, "Total": 55}, {"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 27, "Femenino": 13, "Total": 40}, {"Bloque": "JUSTICIALISTA", "Masculino": 15, "Femenino": 4, "Total": 19}, {"Bloque": "FEDERAL UNIDOS POR UNA NUEVA ARGENTINA", "Masculino": 10, "Femenino": 7, "Total": 17}, {"Bloque": "COALICION CIVICA", "Masculino": 3, "Femenino": 7, "Total": 10}, {"Bloque": "FRENTE CIVICO POR SANTIAGO", "Masculino": 1, "Femenino": 5, "Total": 6}, {"Bloque": "FRENTE DE LA CONCORDIA MISIONERO", "Masculino": 3, "Femenino": 2, "Total": 5}, {"Bloque": "CORDOBA FEDERAL", "Masculino": 3, "Femenino": 1, "Total": 4}, {"Bloque": "PERONISMO PARA LA VICTORIA", "Masculino": 1, "Femenino": 3, "Total": 4}, {"Bloque": "UNIDAD JUSTICIALISTA", "Masculino": 2, "Femenino": 2, "Total": 4}, {"Bloque": "EVOLUCION RADICAL", "Masculino": 1, "Femenino": 2, "Total": 3}, {"Bloque": "JUSTICIALISTA POR TUCUMAN", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "ELIJO CATAMARCA", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "PTS - FRENTE DE IZQUIERDA", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "CHUBUT SOMOS TODOS", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "CONCERTACION FORJA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "CORDOBA TRABAJO Y PRODUCCION", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "FRENTE CIVICO Y SOCIAL DE CATAMARCA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FRENTE DE IZQUIERDA Y DE LOS TRABAJADORES", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "LIBRES DEL SUR", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "NUEVO ESPACIO SANTAFESINO", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "PARTIDO BLOQUISTA DE SAN JUAN", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "PARTIDO INTRANSIGENTE", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PARTIDO POR LA JUSTICIA SOCIAL", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "PARTIDO SOCIALISTA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PRIMERO ARGENTINA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "SALTA SOMOS TODOS", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "SOMOS MENDOZA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "SOMOS SAN JUAN", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "TODOS JUNTOS POR SAN JUAN", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "TRABAJO Y DIGNIDAD", "Masculino": 0, "Femenino": 1, "Total": 1}], "2019": [{"Bloque": "FRENTE PARA LA VICTORIA - PJ", "Masculino": 39, "Femenino": 26, "Total": 65}, {"Bloque": "PRO", "Masculino": 39, "Femenino": 15, "Total": 54}, {"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 27, "Femenino": 13, "Total": 40}, {"Bloque": "JUSTICIALISTA", "Masculino": 14, "Femenino": 4, "Total": 18}, {"Bloque": "FEDERAL UNIDOS POR UNA NUEVA ARGENTINA", "Masculino": 7, "Femenino": 7, "Total": 14}, {"Bloque": "COALICION CIVICA", "Masculino": 3, "Femenino": 7, "Total": 10}, {"Bloque": "CORDOBA FEDERAL", "Masculino": 3, "Femenino": 2, "Total": 5}, {"Bloque": "FRENTE CIVICO POR SANTIAGO", "Masculino": 1, "Femenino": 5, "Total": 6}, {"Bloque": "FRENTE DE LA CONCORDIA MISIONERO", "Masculino": 3, "Femenino": 2, "Total": 5}, {"Bloque": "MOVIMIENTO EVITA", "Masculino": 1, "Femenino": 3, "Total": 4}, {"Bloque": "RED POR ARGENTINA", "Masculino": 4, "Femenino": 0, "Total": 4}, {"Bloque": "UNIDAD JUSTICIALISTA", "Masculino": 2, "Femenino": 2, "Total": 4}, {"Bloque": "EVOLUCION RADICAL", "Masculino": 1, "Femenino": 2, "Total": 3}, {"Bloque": "JUSTICIALISTA POR TUCUMAN", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "ELIJO CATAMARCA", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "PTS - FRENTE DE IZQUIERDA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "BLOQUE PROTECTORA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "CONCERTACION FORJA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "CULTURA, EDUCACION Y TRABAJO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FRENTE CIVICO Y SOCIAL DE CATAMARCA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FRENTE DE IZQUIERDA Y DE LOS TRABAJADORES", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "IZQUIERDA SOCIALISTA - FRENTE DE IZQUIERDA", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "FRENTE PROGRESISTA CIVICO Y SOCIAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "NUEVO ESPACIO SANTAFESINO", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "PARTIDO BLOQUISTA DE SAN JUAN", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "PARTIDO POR LA JUSTICIA SOCIAL", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "PRIMERO ARGENTINA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "SALTA SOMOS TODOS", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "SOMOS", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "SOMOS MENDOZA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "SOMOS SAN JUAN", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "TODOS JUNTOS POR SAN JUAN", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "TRABAJO Y DIGNIDAD", "Masculino": 0, "Femenino": 1, "Total": 1}], "2020": [{"Bloque": "FRENTE DE TODOS", "Masculino": 60, "Femenino": 59, "Total": 119}, {"Bloque": "PRO", "Masculino": 35, "Femenino": 18, "Total": 53}, {"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 30, "Femenino": 16, "Total": 46}, {"Bloque": "COALICION CIVICA", "Masculino": 5, "Femenino": 9, "Total": 14}, {"Bloque": "CORDOBA FEDERAL", "Masculino": 2, "Femenino": 2, "Total": 4}, {"Bloque": "CONSENSO FEDERAL", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "FRENTE DE LA CONCORDIA MISIONERO", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "UNIDAD Y EQUIDAD FEDERAL", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "JUSTICIALISTA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "PRODUCCION Y TRABAJO", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "FRENTE CIVICO Y SOCIAL DE CATAMARCA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FRENTE DE IZQUIERDA Y DE LOS TRABAJADORES", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "FRENTE PROGRESISTA CIVICO Y SOCIAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "JUNTOS SOMOS RIO NEGRO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "PARTIDO POR LA JUSTICIA SOCIAL", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "PTS - FRENTE DE IZQUIERDA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "SOCIALISTA", "Masculino": 1, "Femenino": 0, "Total": 1}], "2021": [{"Bloque": "FRENTE DE TODOS", "Masculino": 60, "Femenino": 59, "Total": 119}, {"Bloque": "PRO", "Masculino": 35, "Femenino": 18, "Total": 53}, {"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 30, "Femenino": 16, "Total": 46}, {"Bloque": "COALICION CIVICA", "Masculino": 5, "Femenino": 9, "Total": 14}, {"Bloque": "CORDOBA FEDERAL", "Masculino": 2, "Femenino": 2, "Total": 4}, {"Bloque": "CONSENSO FEDERAL", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "FRENTE DE LA CONCORDIA MISIONERO", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "ACCION FEDERAL", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "JUSTICIALISTA", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "UNIDAD Y EQUIDAD FEDERAL", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "FRENTE CIVICO Y SOCIAL DE CATAMARCA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FRENTE PROGRESISTA CIVICO Y SOCIAL", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "IZQUIERDA SOCIALISTA - FRENTE DE IZQUIERDA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "JUNTOS SOMOS RIO NEGRO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "PARTIDO POR LA JUSTICIA SOCIAL", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "PRODUCCION Y TRABAJO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PTS - FRENTE DE IZQUIERDA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "SOCIALISTA", "Masculino": 1, "Femenino": 0, "Total": 1}], "2022": [{"Bloque": "FRENTE DE TODOS", "Masculino": 58, "Femenino": 60, "Total": 118}, {"Bloque": "PRO", "Masculino": 28, "Femenino": 22, "Total": 50}, {"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 24, "Femenino": 9, "Total": 33}, {"Bloque": "EVOLUCION RADICAL", "Masculino": 6, "Femenino": 6, "Total": 12}, {"Bloque": "COALICION CIVICA", "Masculino": 3, "Femenino": 8, "Total": 11}, {"Bloque": "ENCUENTRO FEDERAL", "Masculino": 3, "Femenino": 1, "Total": 4}, {"Bloque": "CORDOBA FEDERAL", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "IDENTIDAD BONAERENSE", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "PTS - FRENTE DE IZQUIERDA Y DE TRABAJADORES - UNIDAD", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "FRENTE DE LA CONCORDIA MISIONERO", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "JUNTOS SOMOS RIO NEGRO", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "LA LIBERTAD AVANZA", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "PRODUCCION Y TRABAJO", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "SER - SOMOS ENERGIA PARA RENOVAR", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "SOCIALISTA", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "AHORA PATRIA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "AVANZA LIBERTAD", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "AVANZAR SAN LUIS", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "CREO", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PARTIDO OBRERO FRENTE DE IZQUIERDA Y DE TRABAJADORES UNIDAD", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "REPUBLICANOS UNIDOS", "Masculino": 1, "Femenino": 0, "Total": 1}], "2023": [{"Bloque": "FRENTE DE TODOS", "Masculino": 58, "Femenino": 60, "Total": 118}, {"Bloque": "PRO", "Masculino": 28, "Femenino": 22, "Total": 50}, {"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 24, "Femenino": 9, "Total": 33}, {"Bloque": "EVOLUCION RADICAL", "Masculino": 6, "Femenino": 6, "Total": 12}, {"Bloque": "COALICION CIVICA", "Masculino": 3, "Femenino": 8, "Total": 11}, {"Bloque": "ENCUENTRO FEDERAL", "Masculino": 3, "Femenino": 1, "Total": 4}, {"Bloque": "CORDOBA FEDERAL", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "PTS - FRENTE DE IZQUIERDA Y DE TRABAJADORES - UNIDAD", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "AVANZA LIBERTAD", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "AVANZAR SAN LUIS", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "FRENTE DE LA CONCORDIA MISIONERO", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "IDENTIDAD BONAERENSE", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "JUNTOS SOMOS RIO NEGRO", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "LA LIBERTAD AVANZA", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "PRODUCCION Y TRABAJO", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "SER - SOMOS ENERGIA PARA RENOVAR", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "SOCIALISTA", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "AHORA PATRIA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "CREO", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PARTIDO OBRERO FRENTE DE IZQUIERDA Y DE TRABAJADORES UNIDAD", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "REPUBLICANOS UNIDOS", "Masculino": 1, "Femenino": 0, "Total": 1}], "2024": [{"Bloque": "UNIÓN POR LA PATRIA", "Masculino": 54, "Femenino": 45, "Total": 99}, {"Bloque": "LA LIBERTAD AVANZA", "Masculino": 24, "Femenino": 14, "Total": 38}, {"Bloque": "PRO", "Masculino": 20, "Femenino": 17, "Total": 37}, {"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 22, "Femenino": 12, "Total": 34}, {"Bloque": "HACEMOS COALICION FEDERAL", "Masculino": 14, "Femenino": 9, "Total": 23}, {"Bloque": "INNOVACIÓN FEDERAL", "Masculino": 5, "Femenino": 3, "Total": 8}, {"Bloque": "FRENTE DE IZQUIERDA Y DE TRABAJADORES UNIDAD", "Masculino": 3, "Femenino": 2, "Total": 5}, {"Bloque": "INDEPENDENCIA", "Masculino": 1, "Femenino": 2, "Total": 3}, {"Bloque": "BUENOS AIRES LIBRE", "Masculino": 0, "Femenino": 2, "Total": 2}, {"Bloque": "POR SANTA CRUZ", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "PRODUCCION Y TRABAJO", "Masculino": 0, "Femenino": 2, "Total": 2}, {"Bloque": "AVANZA LIBERTAD", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "CREO", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "LA UNION MENDOCINA", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 1, "Femenino": 0, "Total": 1}], "2025": [{"Bloque": "UNIÓN POR LA PATRIA", "Masculino": 53, "Femenino": 45, "Total": 98}, {"Bloque": "LA LIBERTAD AVANZA", "Masculino": 24, "Femenino": 15, "Total": 39}, {"Bloque": "PRO", "Masculino": 19, "Femenino": 18, "Total": 37}, {"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 14, "Femenino": 6, "Total": 20}, {"Bloque": "ENCUENTRO FEDERAL", "Masculino": 12, "Femenino": 4, "Total": 16}, {"Bloque": "DEMOCRACIA PARA SIEMPRE", "Masculino": 6, "Femenino": 6, "Total": 12}, {"Bloque": "INNOVACIÓN FEDERAL", "Masculino": 5, "Femenino": 3, "Total": 8}, {"Bloque": "COALICION CIVICA", "Masculino": 2, "Femenino": 4, "Total": 6}, {"Bloque": "INDEPENDENCIA", "Masculino": 1, "Femenino": 2, "Total": 3}, {"Bloque": "MID - MOVIMIENTO DE INTEGRACIÓN Y DESARROLLO", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "PTS-FRENTE DE IZQUIERDA UNIDAD", "Masculino": 3, "Femenino": 0, "Total": 3}, {"Bloque": "POR SANTA CRUZ", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "PRODUCCION Y TRABAJO", "Masculino": 0, "Femenino": 2, "Total": 2}, {"Bloque": "CREO", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "DEFENDAMOS SANTA FE", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "FUERZAS DEL CIELO - ESPACIO LIBERAL F.C.E", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "IZQUIERDA SOCIALISTA FIT-UNIDAD", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "MOVIMIENTO POPULAR NEUQUINO", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PARTIDO OBRERO -FRENTE DE IZQUIERDA Y DE TRABAJADORES -UNIDA", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "SOMOS FUEGUINOS", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "UNIDOS", "Masculino": 1, "Femenino": 0, "Total": 1}], "2026": [{"Bloque": "LA LIBERTAD AVANZA", "Masculino": 55, "Femenino": 40, "Total": 95}, {"Bloque": "UNIÓN POR LA PATRIA", "Masculino": 52, "Femenino": 41, "Total": 93}, {"Bloque": "PROVINCIAS UNIDAS", "Masculino": 12, "Femenino": 6, "Total": 18}, {"Bloque": "PRO", "Masculino": 8, "Femenino": 4, "Total": 12}, {"Bloque": "INNOVACIÓN FEDERAL", "Masculino": 7, "Femenino": 2, "Total": 9}, {"Bloque": "UCR - UNIÓN CÍVICA RADICAL", "Masculino": 5, "Femenino": 1, "Total": 6}, {"Bloque": "FRENTE DE IZQUIERDA Y DE TRABAJADORES UNIDAD", "Masculino": 2, "Femenino": 2, "Total": 4}, {"Bloque": "ELIJO CATAMARCA", "Masculino": 2, "Femenino": 1, "Total": 3}, {"Bloque": "INDEPENDENCIA", "Masculino": 1, "Femenino": 2, "Total": 3}, {"Bloque": "COALICION CIVICA", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "ENCUENTRO FEDERAL", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "MID - MOVIMIENTO DE INTEGRACIÓN Y DESARROLLO", "Masculino": 2, "Femenino": 0, "Total": 2}, {"Bloque": "PRODUCCION Y TRABAJO", "Masculino": 1, "Femenino": 1, "Total": 2}, {"Bloque": "ADELANTE BUENOS AIRES", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "COHERENCIA", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "DEFENDAMOS CÓRDOBA", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "LA NEUQUINIDAD", "Masculino": 0, "Femenino": 1, "Total": 1}, {"Bloque": "POR SANTA CRUZ", "Masculino": 1, "Femenino": 0, "Total": 1}, {"Bloque": "PRIMERO SAN LUIS", "Masculino": 1, "Femenino": 0, "Total": 1}]};
+
+const YEARS = Object.keys(DATA).sort();
+let currentYear = '2026';
+let currentView = 'bar';
+let mainChart = null, pieChart = null, topFemChart = null, trendChart = null, bloqueDetailChart = null;
+
+// ═══════════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════════
+function getYearData(yr) { return DATA[yr] || []; }
+
+function totalGender(yr) {
+  const d = getYearData(yr);
+  const masc = d.reduce((s,b)=>s+b.Masculino,0);
+  const fem  = d.reduce((s,b)=>s+b.Femenino,0);
+  return { masc, fem, total: masc+fem };
+}
+
+function pct(v, total) { return total>0 ? (v/total*100).toFixed(1) : '0.0'; }
+
+// Color palette for bloques
+function getColor(i, alpha=1) {
+  const palette = [
+    `rgba(0,56,101,${alpha})`,   // HCDN blue
+    `rgba(200,168,75,${alpha})`, // gold
+    `rgba(26,95,168,${alpha})`,  // light blue
+    `rgba(197,48,48,${alpha})`,  // red
+    `rgba(39,103,73,${alpha})`,  // green
+    `rgba(113,66,157,${alpha})`, // purple
+    `rgba(214,122,0,${alpha})`,  // orange
+    `rgba(0,139,139,${alpha})`,  // teal
+    `rgba(139,28,98,${alpha})`,  // magenta
+    `rgba(60,60,60,${alpha})`,   // dark gray
+    `rgba(90,140,200,${alpha})`,
+    `rgba(240,160,60,${alpha})`,
+    `rgba(80,160,90,${alpha})`,
+    `rgba(170,90,90,${alpha})`,
+    `rgba(90,90,170,${alpha})`,
+    `rgba(160,120,40,${alpha})`,
+    `rgba(40,120,140,${alpha})`,
+    `rgba(150,60,120,${alpha})`,
+    `rgba(100,170,100,${alpha})`,
+  ];
+  return palette[i % palette.length];
+}
+
+// ═══════════════════════════════════════════
+// KPI UPDATE
+// ═══════════════════════════════════════════
+function updateKPIs(yr) {
+  const d = getYearData(yr);
+  const { masc, fem, total } = totalGender(yr);
+  const maxB = d.reduce((mx,b) => b.Total>mx.Total ? b : mx, {Bloque:'—',Total:0});
+
+  document.getElementById('kpiBancos').textContent = total;
+  document.getElementById('kpiYear').textContent = `Año ${yr}`;
+  document.getElementById('kpiMasc').textContent = masc;
+  document.getElementById('kpiMascPct').textContent = `${pct(masc,total)}% del total`;
+  document.getElementById('kpiFem').textContent = fem;
+  document.getElementById('kpiFemPct').textContent = `${pct(fem,total)}% del total`;
+  document.getElementById('kpiBloques').textContent = d.length;
+  document.getElementById('kpiMaxBloque').textContent = maxB.Total;
+  document.getElementById('kpiMaxBloqueName').textContent = maxB.Bloque;
+}
+
+// ═══════════════════════════════════════════
+// MAIN CHART (bar / stacked / pie)
+// ═══════════════════════════════════════════
+function renderMainChart(yr) {
+  const d = getYearData(yr).slice(0,15); // top 15 bloques
+  const labels = d.map(b => b.Bloque.length>22 ? b.Bloque.slice(0,20)+'…' : b.Bloque);
+
+  const badge = document.getElementById('mainChartBadge');
+  badge.textContent = yr;
+  document.getElementById('pieBadge').textContent = yr;
+
+  const ctx = document.getElementById('mainChart').getContext('2d');
+  if (mainChart) mainChart.destroy();
+
+  if (currentView === 'pie') {
+    // show totals as doughnut
+    mainChart = new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels: labels,
+        datasets: [{
+          data: d.map(b=>b.Total),
+          backgroundColor: d.map((_,i)=>getColor(i,0.85)),
+          borderWidth: 2, borderColor: '#fff'
+        }]
+      },
+      options: {
+        responsive:true, maintainAspectRatio:true,
+        plugins: {
+          legend: { position:'right', labels:{font:{size:10},padding:8} },
+          tooltip: {
+            callbacks: {
+              label: ctx => {
+                const tot = d.reduce((s,b)=>s+b.Total,0);
+                return ` ${ctx.label}: ${ctx.raw} (${pct(ctx.raw,tot)}%)`;
+              }
+            }
+          }
+        }
+      }
+    });
+  } else {
+    const stacked = currentView === 'stacked';
+    mainChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [
+          {
+            label: 'Masculino',
+            data: d.map(b=>b.Masculino),
+            backgroundColor: getColor(0,0.82),
+            borderColor: getColor(0,1), borderWidth: 1,
+            stack: stacked ? 'a' : undefined
+          },
+          {
+            label: 'Femenino',
+            data: d.map(b=>b.Femenino),
+            backgroundColor: 'rgba(197,48,48,0.82)',
+            borderColor: 'rgba(197,48,48,1)', borderWidth: 1,
+            stack: stacked ? 'a' : undefined
+          }
+        ]
+      },
+      options: {
+        responsive:true, maintainAspectRatio:true,
+        indexAxis: labels.length > 8 ? 'y' : 'x',
+        plugins: {
+          legend: { position:'top', labels:{font:{size:11},padding:16} },
+          tooltip: {
+            callbacks: {
+              afterBody: (items) => {
+                const idx = items[0].dataIndex;
+                const b = d[idx];
+                return [`Total: ${b.Total}`, `% Fem: ${pct(b.Femenino,b.Total)}%`];
+              }
+            }
+          }
+        },
+        scales: {
+          x: { stacked, grid:{color:'rgba(0,0,0,0.05)'}, ticks:{font:{size:10}} },
+          y: { stacked, grid:{color:'rgba(0,0,0,0.05)'}, ticks:{font:{size:10}} }
+        }
+      }
+    });
+  }
+}
+
+// ═══════════════════════════════════════════
+// PIE GENDER CHART
+// ═══════════════════════════════════════════
+function renderPieChart(yr) {
+  const { masc, fem } = totalGender(yr);
+  const ctx = document.getElementById('pieChart').getContext('2d');
+  if (pieChart) pieChart.destroy();
+  pieChart = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Masculino', 'Femenino'],
+      datasets: [{
+        data: [masc, fem],
+        backgroundColor: ['rgba(43,108,176,0.85)','rgba(197,48,48,0.85)'],
+        borderColor: ['#1a5fa8','#c53030'], borderWidth: 3
+      }]
+    },
+    options: {
+      responsive:true, maintainAspectRatio:true,
+      cutout: '60%',
+      plugins: {
+        legend: { position:'bottom', labels:{font:{size:12},padding:14} },
+        tooltip: {
+          callbacks: {
+            label: ctx => {
+              const tot = masc+fem;
+              return ` ${ctx.label}: ${ctx.raw} (${pct(ctx.raw,tot)}%)`;
+            }
+          }
+        }
+      }
+    }
+  });
+}
+
+// ═══════════════════════════════════════════
+// TOP FEMENINO CHART
+// ═══════════════════════════════════════════
+function renderTopFemChart(yr) {
+  const d = getYearData(yr).filter(b=>b.Total>=2);
+  const sorted = d.sort((a,b)=>(b.Femenino/b.Total)-(a.Femenino/a.Total)).slice(0,5);
+  document.getElementById('topFemBadge').textContent = yr;
+  const ctx = document.getElementById('topFemChart').getContext('2d');
+  if (topFemChart) topFemChart.destroy();
+  topFemChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: sorted.map(b=>b.Bloque.length>20 ? b.Bloque.slice(0,18)+'…' : b.Bloque),
+      datasets: [{
+        label: '% Femenino',
+        data: sorted.map(b=>parseFloat(pct(b.Femenino,b.Total))),
+        backgroundColor: sorted.map(b=>{
+          const p = b.Femenino/b.Total;
+          if(p>=0.5) return 'rgba(39,103,73,0.85)';
+          if(p>=0.3) return 'rgba(197,130,0,0.85)';
+          return 'rgba(197,48,48,0.75)';
+        }),
+        borderWidth:0, borderRadius:5
+      }]
+    },
+    options: {
+      indexAxis:'y',
+      responsive:true, maintainAspectRatio:true,
+      scales:{
+        x:{min:0,max:100, grid:{color:'rgba(0,0,0,0.05)'}, ticks:{callback:v=>v+'%'}},
+        y:{grid:{display:false}, ticks:{font:{size:10}}}
+      },
+      plugins:{
+        legend:{display:false},
+        tooltip:{callbacks:{label:ctx=>` ${ctx.raw}%`}}
+      }
+    }
+  });
+}
+
+// ═══════════════════════════════════════════
+// TREND CHART
+// ═══════════════════════════════════════════
+function renderTrendChart() {
+  const ctx = document.getElementById('trendChart').getContext('2d');
+  if (trendChart) trendChart.destroy();
+
+  const yrsAll = YEARS;
+  const femPcts = yrsAll.map(yr => {
+    const {fem, total} = totalGender(yr);
+    return parseFloat(pct(fem,total));
+  });
+  const totals = yrsAll.map(yr => totalGender(yr).total);
+
+  trendChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: yrsAll,
+      datasets: [
+        {
+          label: '% Femenino',
+          data: femPcts,
+          borderColor: 'rgba(197,48,48,0.9)',
+          backgroundColor: 'rgba(197,48,48,0.08)',
+          borderWidth: 2.5,
+          pointRadius: 3,
+          pointHoverRadius: 6,
+          fill: true,
+          tension: 0.35,
+          yAxisID: 'y1'
+        },
+        {
+          label: 'Total Bancas',
+          data: totals,
+          borderColor: 'rgba(0,56,101,0.7)',
+          backgroundColor: 'transparent',
+          borderWidth: 1.5,
+          borderDash: [5,3],
+          pointRadius: 2,
+          tension: 0.3,
+          yAxisID: 'y2'
+        }
+      ]
+    },
+    options: {
+      responsive:true, maintainAspectRatio:true,
+      interaction:{mode:'index', intersect:false},
+      plugins:{
+        legend:{position:'top',labels:{font:{size:11},padding:16}},
+        tooltip:{
+          callbacks:{
+            label: ctx => {
+              if(ctx.datasetIndex===0) return ` ${ctx.raw}% femenino`;
+              return ` ${ctx.raw} bancas totales`;
+            }
+          }
+        }
+      },
+      scales:{
+        x:{grid:{color:'rgba(0,0,0,0.04)'}, ticks:{font:{size:10}, maxRotation:45}},
+        y1:{
+          type:'linear', position:'left',
+          min:0, max:60,
+          title:{display:true, text:'% Femenino', font:{size:10}},
+          ticks:{callback:v=>v+'%'},
+          grid:{color:'rgba(0,0,0,0.05)'}
+        },
+        y2:{
+          type:'linear', position:'right',
+          title:{display:true, text:'Total Bancas', font:{size:10}},
+          grid:{display:false}
+        }
+      }
+    }
+  });
+}
+
+// ═══════════════════════════════════════════
+// BLOQUE DETAIL CHART
+// ═══════════════════════════════════════════
+function populateBloqueSelect() {
+  // Collect all unique bloques normalized
+  const bloqueMap = {};
+  YEARS.forEach(yr => {
+    getYearData(yr).forEach(b => {
+      const key = b.Bloque.toUpperCase().trim();
+      if (!bloqueMap[key]) bloqueMap[key] = b.Bloque;
+    });
+  });
+  const sel = document.getElementById('bloqueSelect');
+  sel.innerHTML = '';
+  // Sort and include only bloques with >2 years of data
+  const bloqueKeys = Object.keys(bloqueMap).sort();
+  bloqueKeys.forEach(key => {
+    const opt = document.createElement('option');
+    opt.value = key;
+    opt.textContent = bloqueMap[key];
+    sel.appendChild(opt);
+  });
+  // default: UCR
+  const ucrOpt = [...sel.options].find(o=>o.value.startsWith('UCR'));
+  if(ucrOpt) sel.value = ucrOpt.value;
+}
+
+function renderBloqueDetail() {
+  const key = document.getElementById('bloqueSelect').value;
+  const matchedYears=[], mascArr=[], femArr=[];
+  YEARS.forEach(yr => {
+    const match = getYearData(yr).find(b=>b.Bloque.toUpperCase().trim()===key);
+    if(match) {
+      matchedYears.push(yr);
+      mascArr.push(match.Masculino);
+      femArr.push(match.Femenino);
+    }
+  });
+
+  const ctx = document.getElementById('bloqueDetailChart').getContext('2d');
+  if(bloqueDetailChart) bloqueDetailChart.destroy();
+
+  if(matchedYears.length===0){
+    bloqueDetailChart = null;
+    return;
+  }
+
+  bloqueDetailChart = new Chart(ctx, {
+    type:'bar',
+    data:{
+      labels: matchedYears,
+      datasets:[
+        {label:'Masculino', data:mascArr, backgroundColor:'rgba(43,108,176,0.8)', stack:'a', borderWidth:0},
+        {label:'Femenino',  data:femArr,  backgroundColor:'rgba(197,48,48,0.8)',  stack:'a', borderWidth:0}
+      ]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:true,
+      plugins:{
+        legend:{position:'top', labels:{font:{size:11}}},
+        tooltip:{
+          callbacks:{
+            afterBody:(items)=>{
+              const yr = matchedYears[items[0].dataIndex];
+              const b = getYearData(yr).find(bl=>bl.Bloque.toUpperCase().trim()===key);
+              if(b) return [`Total: ${b.Total}`, `% Fem: ${pct(b.Femenino,b.Total)}%`];
+            }
+          }
+        }
+      },
+      scales:{
+        x:{stacked:true, grid:{color:'rgba(0,0,0,0.04)'}, ticks:{font:{size:10}, maxRotation:45}},
+        y:{stacked:true, grid:{color:'rgba(0,0,0,0.05)'}}
+      }
+    }
+  });
+}
+
+// ═══════════════════════════════════════════
+// DETAIL TABLE
+// ═══════════════════════════════════════════
+function renderTable(yr) {
+  document.getElementById('tableBadge').textContent = yr;
+  const d = getYearData(yr);
+  const tbody = document.getElementById('detailTableBody');
+  tbody.innerHTML = '';
+  d.forEach((b,i) => {
+    const femPct = parseFloat(pct(b.Femenino, b.Total));
+    const mascW = b.Total>0 ? (b.Masculino/b.Total*100).toFixed(0) : 0;
+    const femW  = b.Total>0 ? (b.Femenino/b.Total*100).toFixed(0) : 0;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><span class="rank-num">${i+1}</span></td>
+      <td><strong>${b.Bloque}</strong></td>
+      <td class="num" style="color:var(--male-color);font-weight:600">${b.Masculino}</td>
+      <td class="num" style="color:var(--female-color);font-weight:600">${b.Femenino}</td>
+      <td class="num"><strong>${b.Total}</strong></td>
+      <td>
+        <div class="gender-bar">
+          <div class="male-seg" style="width:${mascW}%"></div>
+          <div class="female-seg" style="width:${femW}%"></div>
+        </div>
+      </td>
+      <td class="num"><span class="pct-badge female">${femPct}%</span></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+// ═══════════════════════════════════════════
+// TABLE TOGGLE
+// ═══════════════════════════════════════════
+function toggleTable() {
+  const wrap = document.getElementById('tableWrap');
+  const section = document.getElementById('tableSection');
+  if(wrap.style.display==='none'){
+    wrap.style.display='';
+    section.classList.remove('collapsed');
+  } else {
+    wrap.style.display='none';
+    section.classList.add('collapsed');
+  }
+}
+
+// ═══════════════════════════════════════════
+// VIEW TOGGLE
+// ═══════════════════════════════════════════
+function setView(v) {
+  currentView = v;
+  document.getElementById('btnBar').classList.toggle('active', v==='bar');
+  document.getElementById('btnPie').classList.toggle('active', v==='pie');
+  document.getElementById('btnStacked').classList.toggle('active', v==='stacked');
+  renderMainChart(currentYear);
+}
+
+// ═══════════════════════════════════════════
+// YEAR SLIDER
+// ═══════════════════════════════════════════
+document.getElementById('yearSlider').addEventListener('input', function() {
+  const idx = parseInt(this.value);
+  currentYear = YEARS[idx];
+  document.getElementById('yearDisplay').textContent = currentYear;
+  updateAll(currentYear);
+});
+
+function updateAll(yr) {
+  updateKPIs(yr);
+  renderMainChart(yr);
+  renderPieChart(yr);
+  renderTopFemChart(yr);
+  renderTable(yr);
+}
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+window.addEventListener('DOMContentLoaded', () => {
+  const slider = document.getElementById('yearSlider');
+  slider.max = YEARS.length - 1;
+  slider.value = YEARS.length - 1;
+  document.getElementById('yearDisplay').textContent = currentYear;
+
+  updateAll(currentYear);
+  renderTrendChart();
+  populateBloqueSelect();
+  renderBloqueDetail();
+});
+
+// ═══════════════════════════════════════════
+// COMPARE MODAL
+// ═══════════════════════════════════════════
+let compareChart = null;
+let selectedBloques = [];
+
+function getAllBloques() {
+  const bloqueMap = {};
+  YEARS.forEach(yr => {
+    getYearData(yr).forEach(b => {
+      const key = b.Bloque.toUpperCase().trim();
+      if (!bloqueMap[key]) bloqueMap[key] = b.Bloque;
+    });
+  });
+  return Object.entries(bloqueMap).sort((a,b)=>a[0].localeCompare(b[0]));
+}
+
+function openCompareModal() {
+  selectedBloques = [];
+  renderCompareList('');
+  document.getElementById('compareSearch').value = '';
+  document.getElementById('compareModal').classList.add('open');
+  document.getElementById('compareSearch').focus();
+}
+
+function closeCompareModal() {
+  document.getElementById('compareModal').classList.remove('open');
+}
+
+function filterCompareList() {
+  const q = document.getElementById('compareSearch').value;
+  renderCompareList(q);
+}
+
+function renderCompareList(q) {
+  const list = document.getElementById('compareList');
+  const all = getAllBloques();
+  const filtered = q ? all.filter(([k,v]) => v.toLowerCase().includes(q.toLowerCase())) : all;
+  list.innerHTML = '';
+  filtered.forEach(([key, nombre]) => {
+    const checked = selectedBloques.includes(key);
+    const disabled = !checked && selectedBloques.length >= 3;
+    const div = document.createElement('div');
+    div.className = 'compare-item' + (disabled?' disabled':'') + (checked?' selected':'');
+    div.innerHTML = `
+      <input type="checkbox" id="chk_${key.replace(/[^a-z0-9]/gi,'_')}" value="${key}" ${checked?'checked':''} ${disabled?'disabled':''} onchange="toggleBloqueSelection('${key}')">
+      <label for="chk_${key.replace(/[^a-z0-9]/gi,'_')}">${nombre}</label>
+    `;
+    list.appendChild(div);
+  });
+  updateCompareCounter();
+}
+
+function toggleBloqueSelection(key) {
+  if (selectedBloques.includes(key)) {
+    selectedBloques = selectedBloques.filter(k => k !== key);
+  } else {
+    if (selectedBloques.length < 3) selectedBloques.push(key);
+  }
+  renderCompareList(document.getElementById('compareSearch').value);
+}
+
+function updateCompareCounter() {
+  document.getElementById('compareCounter').textContent = `${selectedBloques.length} / 3 seleccionados`;
+  document.getElementById('compareApplyBtn').disabled = selectedBloques.length < 1;
+}
+
+function applyCompare() {
+  if (selectedBloques.length === 0) return;
+  closeCompareModal();
+  renderCompareChart();
+  const card = document.getElementById('compareCard');
+  card.style.display = '';
+  card.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function closeCompareCard() {
+  document.getElementById('compareCard').style.display = 'none';
+  if (compareChart) { compareChart.destroy(); compareChart = null; }
+}
+
+const COMPARE_COLORS = [
+  {border:'#1d4ed8', bg:'rgba(29,78,216,0.15)'},
+  {border:'#dc2626', bg:'rgba(220,38,38,0.15)'},
+  {border:'#16a34a', bg:'rgba(22,163,74,0.15)'},
+];
+
+function renderCompareChart() {
+  const ctx = document.getElementById('compareChart').getContext('2d');
+  if (compareChart) compareChart.destroy();
+
+  const datasets = selectedBloques.map((key, i) => {
+    const nombre = getAllBloques().find(([k])=>k===key)?.[1] || key;
+    const dataPoints = YEARS.map(yr => {
+      const match = getYearData(yr).find(b => b.Bloque.toUpperCase().trim() === key);
+      return match ? match.Total : null;
+    });
+    return {
+      label: nombre.length > 35 ? nombre.slice(0,33)+'…' : nombre,
+      data: dataPoints,
+      borderColor: COMPARE_COLORS[i].border,
+      backgroundColor: COMPARE_COLORS[i].bg,
+      borderWidth: 2.5,
+      pointRadius: 4,
+      pointHoverRadius: 7,
+      spanGaps: false,
+      tension: 0.3,
+      fill: true,
+    };
+  });
+
+  compareChart = new Chart(ctx, {
+    type: 'line',
+    data: { labels: YEARS, datasets },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      interaction: { mode:'index', intersect:false },
+      plugins: {
+        legend: { position:'top', labels:{ font:{size:11}, boxWidth:14 } },
+        tooltip: {
+          callbacks: {
+            label: ctx => {
+              const v = ctx.parsed.y;
+              return v !== null ? ` ${ctx.dataset.label}: ${v} bancas` : ` ${ctx.dataset.label}: —`;
+            }
+          }
+        }
+      },
+      scales: {
+        x: { grid:{color:'rgba(0,0,0,0.04)'}, ticks:{font:{size:10}, maxRotation:45} },
+        y: { grid:{color:'rgba(0,0,0,0.05)'}, ticks:{font:{size:11}}, beginAtZero:true }
+      }
+    }
+  });
+}
+
+// Close modal on backdrop click
+document.getElementById('compareModal').addEventListener('click', function(e){
+  if(e.target === this) closeCompareModal();
+});
+</script>
+</body>
+</html>
